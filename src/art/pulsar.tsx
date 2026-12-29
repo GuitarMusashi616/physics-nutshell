@@ -36,7 +36,7 @@ const beamShape = new THREE.CylinderGeometry(0.15, 0.03, 0.97 - R, 48, 1, true).
 const beam = glow(`
   float along = (length(vP) - ${R}) / ${0.97 - R};
   float ripple = .7 + .5 * noise(vec3(vP.xz * 9., vP.y * 9. - uTime * 6.));
-  light = mix(vec3(1., 1.3, 1.9), vec3(.1, .45, 1.6), smoothstep(0., .7, along)) * pow(facing, 1.6) * pow(1. - along, 1.1) * ripple * 1.5;`,
+  light = mix(vec3(1., 1.3, 1.9), vec3(.1, .45, 1.6), smoothstep(0., .7, along)) * pow(facing, 1.6) * pow(max(1. - along, 0.), 1.1) * ripple * 1.5;`,
 { uTime: time }, { head: 'uniform float uTime;' })
 
 const air = haze('#6fb0ff', 1.35, 1.6, 2)

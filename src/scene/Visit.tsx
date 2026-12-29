@@ -109,9 +109,9 @@ function Wormhole({ to, position }: { to: string; position: Vec3 }) {
         vec3 q = vec3(cos(turn), sin(turn), 0.0) * (0.8 + d * 1.6);
         float streak = fbm(q * 1.7 + vec3(0.0, 0.0, uSeed + uTime * 0.12)) + 0.5;
         float inside = smoothstep(1.0, 0.9, d);
-        float edge = exp(-pow((d - 0.97) * 13.0, 2.0)) * 1.5 + exp(-abs(d - 0.97) * 7.0) * 0.3;
+        float edge = exp(-pow(abs(d - 0.97) * 13.0, 2.0)) * 1.5 + exp(-abs(d - 0.97) * 7.0) * 0.3;
         float far = exp(-d * d * 22.0) * 1.5;
-        vec3 c = mix(uCore, uArm, smoothstep(0.1, 0.7, d)) * pow(streak, 2.2) * 1.7 * inside * smoothstep(0.02, 0.5, d);
+        vec3 c = mix(uCore, uArm, smoothstep(0.1, 0.7, d)) * pow(max(streak, 0.0), 2.2) * 1.7 * inside * smoothstep(0.02, 0.5, d);
         c += mix(uArm, uCore, 0.45) * edge + uCore * far;
         gl_FragColor = vec4(c * (1.0 + 0.6 * uHot) * smoothstep(1.35, 1.1, d), 1.0);
       }`,

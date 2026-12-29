@@ -185,7 +185,7 @@ export function lettering(text: string, height: number, color: string, weight = 
 // Materials
 
 const RIM = /* glsl */ `#include <emissivemap_fragment>
-  float rim = pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 3.0);
+  float rim = pow(max(1.0 - abs(dot(normalize(vViewPosition), normal)), 0.0), 3.0);
   totalEmissiveRadiance += (diffuseColor.rgb * 0.5 + vec3(0.10, 0.16, 0.34)) * rim;`
 
 const SIGN = /* glsl */ `#include <color_fragment>
@@ -234,7 +234,7 @@ export function glass(tint: string, { rim = '#dff1ff', body = 0.08, edge = 0.85,
       uniform vec3 tint; uniform vec3 rim; uniform vec3 k; varying vec3 vN; varying vec3 vV; varying vec3 vL;
       void main() {
         vec3 n = normalize(vN) * (gl_FrontFacing ? 1.0 : -1.0); vec3 v = normalize(vV);
-        float f = pow(1.0 - abs(dot(n, v)), k.z);
+        float f = pow(max(1.0 - abs(dot(n, v)), 0.0), k.z);
         float spec = pow(max(dot(n, normalize(vL + v)), 0.0), 90.0) * ${shine.toFixed(1)};
         gl_FragColor = vec4(mix(tint, rim, f) + spec, clamp(k.x + k.y * f + spec, 0.0, 1.0));${OUTPUT}
       }`,
