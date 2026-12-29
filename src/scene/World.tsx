@@ -1,33 +1,166 @@
-import { Canvas } from '@react-three/fiber'
-import { GALAXIES } from '../data/curriculum'
-import { useRoute } from '../lib/route'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { Bloom, EffectComposer, ToneMapping } from '@react-three/postprocessing'
+import { PerformanceMonitor } from '@react-three/drei'
+import { ToneMappingMode } from 'postprocessing'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import * as THREE from 'three'
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
+import { GALAXIES, galaxyById } from '../data/curriculum'
+import { useReducedMotion } from '../lib/motion'
+import { href, useRoute, type Route } from '../lib/route'
 import { useStore } from '../lib/store'
-import { CameraRig } from './CameraRig'
-import { Filaments } from './Filaments'
-import { GalaxyNode } from './GalaxyNode'
-import { Starfield } from './Starfield'
+import { useClock } from './clock'
+import { useControls } from './controls'
+import { Galaxy } from './Galaxy'
+import { setHotGalaxy, useHotGalaxy } from './hot'
+import { MarkerLayer } from './labels'
+import { planetLooks, planetMaterial, SUN } from './planetLook'
+import { Planets } from './Planets'
+import { rig } from './rig'
+import { Ship } from './Ship'
+import { Sky } from './Sky'
+import { Strings } from './Strings'
+import { FOV, viewFor } from './views'
+import { Visit } from './Visit'
+import './world.css'
 
 /** The whole map is one continuous space. The route only decides where the camera goes and what is detailed. */
 export default function World() {
-  const route = useRoute()
   const quality = useStore((s) => s.quality)
   const paused = useStore((s) => s.openSim !== null)
-  const active = route.level === 'galaxy' || route.level === 'topic' ? route.galaxy : null
+  const [struggling, setStruggling] = useState(false)
+  const high = quality === 'high'
   return (
     <div className="world" aria-hidden="true">
-      <Canvas dpr={quality === 'high' ? [1, 2] : 1} frameloop={paused ? 'never' : 'always'}
-        camera={{ fov: 45, near: 0.02, far: 900, position: [0, 0, 170] }}>
-        <color attach="background" args={['#05060f']} />
-        <ambientLight intensity={0.6} />
-        <directionalLight position={[40, 50, 60]} intensity={2.2} />
-        <Starfield />
-        <Filaments active={active} />
-        {GALAXIES.map((g) => (
-          <GalaxyNode key={g.id} galaxy={g} active={g.id === active} dimmed={active !== null && g.id !== active}
-            topic={route.level === 'topic' ? route.topic : null} />
-        ))}
-        <CameraRig />
+      <Canvas key={quality} dpr={high ? (struggling ? 1 : [1, 1.5]) : [1, 1.25]} frameloop={paused ? 'never' : 'always'}
+        gl={{ antialias: !high, powerPreference: 'high-performance' }} camera={{ fov: FOV, near: 0.05, far: 1200 }}>
+        <color attach="background" args={['#03040b']} />
+        {high && !struggling && <PerformanceMonitor onDecline={() => setStruggling(true)} />}
+        <Scene />
+        {high && (
+          <EffectComposer multisampling={4}>
+            <Bloom mipmapBlur intensity={0.75} luminanceThreshold={0.62} luminanceSmoothing={0.35} radius={0.68} />
+            <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+          </EffectComposer>
+        )}
       </Canvas>
     </div>
   )
+}
+
+/** The last place visited: where the ship is, and where a phone starts looking at the map. */
+function useHome(route: Route) {
+  const [home, setHome] = useState<{ galaxy: string; topic: string | null }>({ galaxy: GALAXIES[0].id, topic: null })
+  const galaxy = 'galaxy' in route ? route.galaxy : home.galaxy
+  const topic = route.level === 'topic' ? route.topic : galaxy === home.galaxy ? home.topic : null
+  if (galaxy === home.galaxy && topic === home.topic) return home
+  const next = { galaxy, topic }
+  setHome(next)
+  return next
+}
+
+/** A galaxy's planets stay until the camera has flown away from them. */
+function useOpenGalaxies(active: string | null) {
+  const [open, setOpen] = useState<string[]>(active ? [active] : [])
+  if (active && !open.includes(active)) setOpen([...open, active])
+  useEffect(() => {
+    const timer = setTimeout(() => setOpen(active ? [active] : []), 2300)
+    return () => clearTimeout(timer)
+  }, [active])
+  return open
+}
+
+function Scene() {
+  const route = useRoute()
+  const quality = useStore((s) => s.quality)
+  const active = 'galaxy' in route ? route.galaxy : null
+  const topic = route.level === 'topic' ? route.topic : null
+  const home = useHome(route)
+  const open = useOpenGalaxies(active)
+  const hot = useHotGalaxy()
+
+  useClock()
+  useCamera(route, home.galaxy)
+  useControls()
+  useWarmPlanets()
+  useEffect(() => {
+    // Whatever was under the pointer has moved
+    setHotGalaxy(null)
+    useStore.getState().setHovered(null)
+  }, [route])
+
+  return (
+    <>
+      <Lights />
+      <Sky quality={quality} />
+      <Strings active={active} hot={hot} />
+      {GALAXIES.map((g) => (
+        <Galaxy key={g.id} galaxy={g} active={g.id === active} visiting={topic !== null && g.id === active} away={active !== null && g.id !== active} hot={active === null && g.id === hot} quality={quality} />
+      ))}
+      {open.map((id) => <Planets key={id} galaxy={galaxyById.get(id)!} open={topic} labelled={id === active} />)}
+      {topic && <Visit key={topic} id={topic} />}
+      <Ship route={route} home={home} />
+      <MarkerLayer />
+    </>
+  )
+}
+
+function useCamera(route: Route, home: string) {
+  const { width, height } = useThree((s) => s.size)
+  const still = useReducedMotion()
+  const place = useRef('')
+  useLayoutEffect(() => {
+    const view = viewFor(route, width, height, home)
+    if (place.current === href(route)) return rig.resize(view)
+    place.current = href(route)
+    rig.fly(view, route.level, still)
+  }, [route, width, height, home, still])
+  // Before anything else, so every part of the scene sees this frame's camera
+  useFrame(({ camera }, dt) => rig.update(camera as THREE.PerspectiveCamera, width, height, Math.min(dt, 0.1), still), -2)
+}
+
+/** Key light from over the left shoulder, as in the planet shader, and a cool light from behind. */
+function Lights() {
+  const key = useRef<THREE.DirectionalLight>(null)
+  const back = useRef<THREE.DirectionalLight>(null)
+  const { gl, scene } = useThree()
+  useEffect(() => {
+    const maker = new THREE.PMREMGenerator(gl)
+    const room = new RoomEnvironment()
+    const target = maker.fromScene(room, 0.04)
+    scene.environment = target.texture
+    scene.environmentIntensity = 0.32
+    room.dispose()
+    maker.dispose()
+    return () => {
+      scene.environment = null
+      target.dispose()
+    }
+  }, [gl, scene])
+  useFrame(({ camera }) => {
+    key.current!.position.copy(SUN).applyQuaternion(camera.quaternion)
+    back.current!.position.set(0.7, 0.2, -0.7).applyQuaternion(camera.quaternion)
+  })
+  return (
+    <>
+      <ambientLight intensity={0.4} />
+      <directionalLight ref={key} intensity={2.6} />
+      <directionalLight ref={back} intensity={1.3} color="#8fb0ff" />
+    </>
+  )
+}
+
+/** Compiles the planet shader while the map is still showing, so the first flight in is smooth. */
+function useWarmPlanets() {
+  const { gl, camera, scene } = useThree()
+  useEffect(() => {
+    const material = planetMaterial(planetLooks(['warm-up'], ['#ffffff', '#ffffff'])[0], new THREE.Color())
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(), material)
+    void gl.compileAsync(mesh, camera, scene)
+    // Kept until the end: three drops a compiled shader when its last material goes
+    return () => {
+      mesh.geometry.dispose()
+      material.dispose()
+    }
+  }, [gl, camera, scene])
 }
