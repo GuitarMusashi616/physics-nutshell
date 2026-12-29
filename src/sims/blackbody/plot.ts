@@ -20,11 +20,19 @@ export function split(w: number, h: number, first = 0.5, pad = 16): [Box, Box] {
   return [{ x: pad, y: pad, w: w - pad * 2, h: a }, { x: pad, y: pad * 2 + a, w: w - pad * 2, h: h - pad * 3 - a }]
 }
 
-export function text(ctx: Ctx, s: string, x: number, y: number, o: { color?: string; size?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline; bold?: boolean } = {}) {
+export function text(ctx: Ctx, s: string, x: number, y: number, o: { color?: string; size?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline; bold?: boolean; back?: boolean } = {}) {
   ctx.font = `${o.bold ? 600 : 400} ${o.size ?? 12}px ui-sans-serif, system-ui, sans-serif`
   ctx.fillStyle = o.color ?? SIM.text
   ctx.textAlign = o.align ?? 'left'
   ctx.textBaseline = o.base ?? 'alphabetic'
+  if (o.back) {
+    // A dark plate, so lines running behind the words do not cut through them
+    const m = ctx.measureText(s)
+    ctx.save()
+    ctx.fillStyle = 'rgba(7,9,24,0.82)'
+    ctx.fillRect(x - m.actualBoundingBoxLeft - 4, y - m.actualBoundingBoxAscent - 4, m.actualBoundingBoxLeft + m.actualBoundingBoxRight + 8, m.actualBoundingBoxAscent + m.actualBoundingBoxDescent + 8)
+    ctx.restore()
+  }
   ctx.fillText(s, x, y)
 }
 
@@ -47,7 +55,7 @@ export function plot(ctx: Ctx, outer: Box, o: { x: [number, number]; y: [number,
   const py = (v: number) => box.y + box.h - ((v - o.y[0]) / (o.y[1] - o.y[0])) * box.h
   ctx.lineWidth = 1
   ctx.strokeStyle = SIM.grid
-  for (const [v, label] of o.xTicks ?? niceTicks(o.x[0], o.x[1], Math.max(2, box.w / 80))) {
+  for (const [v, label] of o.xTicks ?? niceTicks(o.x[0], o.x[1], Math.max(3, box.w / 80))) {
     line(ctx, px(v), box.y, px(v), box.y + box.h)
     text(ctx, label, px(v), box.y + box.h + 16, { color: DIM, align: 'center' })
   }
@@ -89,7 +97,8 @@ export function curve(ctx: Ctx, p: Plot, points: [number, number][], color: stri
   if (!points.length) return
   clipped(ctx, p.box, () => {
     ctx.beginPath()
-    for (const [x, y] of points) ctx.lineTo(p.px(x), p.py(y))
+    // Far-off points are pulled in: browsers drop the dashes from extremely long lines
+    for (const [x, y] of points) ctx.lineTo(p.px(x), Math.min(p.box.y + p.box.h * 3, Math.max(p.box.y - p.box.h * 3, p.py(y))))
     ctx.strokeStyle = color
     ctx.lineWidth = o.width ?? 2
     ctx.lineJoin = 'round'
