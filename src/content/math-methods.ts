@@ -250,7 +250,7 @@ export default {
       { title: 'Three model equations', body: r`Waves carry a shape along, diffusion smears it out, and Laplace's equation describes the state left when nothing changes any more.` },
       { title: 'Separation of variables', body: r`Try $u(x,t) = X(x)\,T(t)$. If a function of $x$ equals a function of $t$ for all $x$ and $t$, both must be the same constant. One hard equation becomes two easy ones.` },
       { title: 'Boundaries choose', body: r`A string pinned at both ends only fits whole numbers of half waves. That is where discrete frequencies come from, and discrete quantum energies arise in the same way.` },
-      { title: 'Diffusion is slow', body: r`The time to diffuse a distance $L$ grows as $L^2/D$. A small molecule in water crosses a 10 µm cell in a fraction of a second but needs weeks to go several centimetres.` },
+      { title: 'Diffusion is slow', body: r`The time to diffuse a distance $L$ grows as $L^2/D$. A small molecule in water crosses a 10 µm cell in a fraction of a second but needs days or weeks to go several centimetres.` },
     ],
     equations: [
       { tex: r`\nabla^2 u = \frac{1}{v^2}\frac{\partial^2 u}{\partial t^2}`, label: 'Wave equation: disturbances travel at a fixed speed', vars: r`$u$ the field, such as displacement (m); $v$ wave speed (m/s); $t$ time (s)` },
