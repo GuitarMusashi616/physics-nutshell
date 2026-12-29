@@ -8,7 +8,7 @@ export default {
     summary: t`Gravity accelerates everything equally, whatever it is made of. Einstein took this seriously: inside a small closed box, no experiment can tell whether you are at rest on a planet or being accelerated through empty space, nor whether you are falling freely or floating far from everything. It follows that light bends in a gravitational field and that clocks lower down tick more slowly. Real gravity gives itself away only over a larger region, through tides.`,
     concepts: [
       { title: 'All things fall alike', body: t`The mass that resists acceleration and the mass that feels gravity are equal to about one part in $10^{15}$, tested in orbit by the MICROSCOPE satellite. In Newton's theory this is an unexplained coincidence.` },
-      { title: 'Free fall is the natural state', body: t`A falling accelerometer reads zero. One on your desk reads $9.8\ \mathrm{m/s^2}$ upwards. In this view it is the desk that accelerates, pushed up by the ground, and the falling apple that does not.` },
+      { title: 'Free fall is natural', body: t`A falling accelerometer reads zero. One on your desk reads $9.8\ \mathrm{m/s^2}$ upwards. In this view it is the desk that accelerates, pushed up by the ground, and the falling apple that does not.` },
       { title: 'Light bends', body: t`In an accelerating lift a light beam crossing the cabin appears to curve down. By equivalence it must do so in gravity as well. The effect across a room is far smaller than an atom, but the Sun shifts starlight measurably.` },
       { title: 'Clocks and height', body: t`A clock 1 m higher runs faster by about one part in $10^{16}$. In 1960 Pound and Rebka measured this with gamma rays in a 22.5 m tower, and optical clocks now resolve millimetres.` },
       { title: 'Tides are the real thing', body: t`Two balls falling side by side in a wide lift drift together, because each falls towards the centre of the Earth. No choice of falling frame removes that. It is the seed of the idea of curvature.` },
@@ -34,7 +34,7 @@ export default {
       },
       {
         q: t`You are in a sealed, freely falling laboratory. Which observation could show you that you are near a planet and not in empty space?`,
-        choices: [t`Two balls released at rest a few metres apart slowly change their separation`, t`A ball you release floats beside you`, t`Your bathroom scale reads zero`, t`A clock and a pendulum disagree`],
+        choices: [t`Two balls released metres apart slowly drift together`, t`A ball you release floats beside you`, t`Your bathroom scale reads zero`, t`A pendulum fails to swing when you pull it aside`],
         answer: 0,
         why: t`Floating and zero weight happen in both cases; that is the equivalence principle. Relative drift comes from gravity differing from place to place, which free fall cannot cancel.`,
       },
@@ -107,13 +107,13 @@ export default {
       },
       {
         q: t`A black hole's metric does not change when you shift the angle $\phi$ around its axis. What follows for a freely moving particle?`,
-        choices: [t`It must move in a circle`, t`Its speed is constant`, t`Its radius is constant`, t`Its angular momentum about that axis is conserved`],
+        choices: [t`It must move in a circle`, t`Its speed is constant`, t`Its radius is constant`, t`Its angular momentum is constant`],
         answer: 3,
         why: t`A symmetry of the metric gives a conserved quantity along every geodesic, just as in Lagrangian mechanics, where a coordinate missing from the Lagrangian has a constant momentum. The orbit itself may have any shape.`,
       },
       {
         q: t`Spacetime near the Earth is very nearly flat, so why does a tossed ball's path curve so visibly within a second?`,
-        choices: [t`In one second it also travels 300,000 km in the time direction, so a slight curvature adds up`, t`Air resistance bends it`, t`Space near the ground is strongly curved even though time is not`, t`The ball is not on a geodesic, because a force acts on it`],
+        choices: [t`In one second it also covers 300,000 km in the time direction`, t`Air resistance bends it`, t`Space near the ground is strongly curved even though time is not`, t`The ball is not on a geodesic, because a force acts on it`],
         answer: 0,
         why: t`Measured in metres, the path is $3\times10^8$ m long in time and rises about a metre: a circle with a radius of about a light-year. A fast bullet and a slow ball share that same tiny curvature.`,
       },
@@ -153,9 +153,9 @@ export default {
       },
       {
         q: t`You know the exact spacetime of one black hole. Why can you not get two orbiting black holes by adding two copies of it?`,
-        choices: [t`Black holes always repel each other`, t`The speed of light would be exceeded`, t`Two black holes would violate conservation of energy`, t`The field equations are non-linear, because the gravitational field is itself a source of gravity`],
+        choices: [t`Black holes always repel each other`, t`The speed of light would be exceeded`, t`Two black holes would violate conservation of energy`, t`Gravity is itself a source of gravity`],
         answer: 3,
-        why: t`Superposition works for Maxwell's equations in vacuum because light carries no charge. Gravity acts on everything that has energy, its own field included. For weak fields adding is a good approximation.`,
+        why: t`Superposition works for Maxwell's equations in vacuum because light carries no charge. Gravity acts on everything that has energy, its own field included, so its equations are non-linear. For weak fields adding is a good approximation.`,
       },
     ],
     leadsTo: t`The simplest exact solution, around a single spherical mass, is the Schwarzschild spacetime. Small ripples on flat space are gravitational waves, and a uniform universe gives cosmology.`,
@@ -163,7 +163,7 @@ export default {
 
   schwarzschild: {
     hook: t`One solution explains a small discrepancy in Mercury's orbit, the bending of starlight, and what lies at the edge of a black hole.`,
-    summary: t`Outside any spherical mass that does not rotate, the Einstein equation has exactly one vacuum solution, found by Karl Schwarzschild within weeks of Einstein's paper. Far away it is Newton's gravity. Closer in, clocks slow, orbits precess and light bends. If the mass is small enough to fit inside $r_s=2GM/c^2$, that radius is an event horizon. Nothing special happens to you as you cross it, but from then on the centre lies in your future in the same unavoidable way that tomorrow does.`,
+    summary: t`Outside any spherical mass that does not rotate, the Einstein equation has exactly one vacuum solution, found by Karl Schwarzschild within weeks of Einstein's paper. Far away it is Newton's gravity; closer in, clocks slow, orbits precess and light bends. If the mass is small enough to fit inside $r_s=2GM/c^2$, that radius is an event horizon. Nothing special happens to you as you cross it, but from then on the centre lies in your future in the same unavoidable way that tomorrow does.`,
     concepts: [
       { title: 'Two different zeros', body: t`In these coordinates something blows up at $r=r_s$ and at $r=0$. The first is a fault of the coordinates, like longitude at the North Pole, and other coordinates remove it. The second is a true singularity, where curvature grows without limit.` },
       { title: 'Slow clocks, stretched light', body: t`A clock held at radius $r$ runs slow by $\sqrt{1-r_s/r}$ for a distant observer. As it nears the horizon its light arrives ever redder and fainter.` },
@@ -182,7 +182,7 @@ export default {
     quiz: [
       {
         q: t`You watch from far away as a probe with a ticking light falls towards a black hole. What do you see?`,
-        choices: [t`It speeds up and vanishes through the horizon with a last bright flash`, t`It stops at the horizon and stays visible there for ever`, t`Its ticks come ever more slowly and its light reddens and fades from view, though you never see it cross`, t`It bounces off the horizon`],
+        choices: [t`It speeds up and vanishes through the horizon with a last bright flash`, t`It stops at the horizon and stays visible there for ever`, t`It ticks ever more slowly, reddens and fades, and never seems to cross`, t`It bounces off the horizon`],
         answer: 2,
         why: t`Light sent closer to the horizon takes ever longer to climb out and arrives more redshifted. In principle you never see the crossing; in practice the image goes dark within milliseconds for a stellar-mass hole. The probe itself crosses without delay.`,
       },
@@ -194,7 +194,7 @@ export default {
       },
       {
         q: t`You have fallen through the horizon and fire a very powerful rocket. What can it do for you?`,
-        choices: [t`Get you out, if it is powerful enough`, t`Hold you at a fixed radius`, t`Let you orbit just inside the horizon`, t`Nothing that prevents you from reaching the singularity`],
+        choices: [t`Get you out, if it is powerful enough`, t`Hold you at a fixed radius`, t`Let you orbit just inside the horizon`, t`Nothing that saves you`],
         answer: 3,
         why: t`Inside, every path that a clock or light can follow leads to smaller $r$; standing still would mean moving faster than light. Firing the engine can even shorten the time you have left, since free fall maximizes proper time.`,
       },
@@ -264,13 +264,13 @@ export default {
     quiz: [
       {
         q: t`In a flat universe with only matter, the age is $\tfrac23\cdot\frac{1}{H_0}$, and $1/H_0\approx14$ billion years. The oldest stars are 12 to 13 billion years old. What does this suggest?`,
-        choices: [t`Stars formed before the universe did`, t`Our universe is not flat and matter-only; something such as a cosmological constant makes it older`, t`$H_0$ must really be about 140 km/s/Mpc`, t`The universe must contain much more matter than we think`],
+        choices: [t`Stars formed before the universe did`, t`The universe contains more than matter`, t`$H_0$ must really be about 140 km/s/Mpc`, t`The universe must contain much more matter than we think`],
         answer: 1,
         why: t`Two thirds of 14 is only 9.3 billion years. Adding dark energy means the expansion was slower in the past for a given rate today, which gives 13.8. More matter would make the age shorter still, and so would a larger $H_0$.`,
       },
       {
         q: t`How can we see matter that is now 46 billion light-years away in a universe 13.8 billion years old?`,
-        choices: [t`Its light travelled faster than $c$ in the early universe`, t`The universe is really 46 billion years old`, t`It was much closer when it sent the light, and expansion has carried it away since`, t`Its light took a short cut through curved space`],
+        choices: [t`Its light travelled faster than $c$ in the early universe`, t`The universe is really 46 billion years old`, t`It was much closer when it sent the light`, t`Its light took a short cut through curved space`],
         answer: 2,
         why: t`The matter that sent the microwave background was only about 42 million light-years from here at the time. The light has always moved at $c$ locally, while the distance behind and ahead of it kept growing.`,
       },
