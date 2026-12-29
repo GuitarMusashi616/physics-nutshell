@@ -13,7 +13,7 @@ export default function DevPreview({ kind, id }: { kind: 'art' | 'sim'; id: stri
   }
   const kinds = id === 'all' ? ART_KINDS : ART_KINDS.filter((k) => k === id)
   if (!kinds.length) return <p>No art "{id}"</p>
-  const cols = Math.ceil(Math.sqrt(kinds.length * 1.6))
+  const cols = kinds.length === 1 ? 1 : Math.ceil(Math.sqrt(kinds.length * 1.6))
   return (
     <div style={{ height: '100dvh' }}>
       <Canvas camera={{ position: [0, 0, kinds.length === 1 ? 3.4 : cols * 2.1], fov: 45 }}>
