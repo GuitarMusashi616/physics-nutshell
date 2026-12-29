@@ -1,4 +1,4 @@
-import { rk4 } from '../projectile/rk4'
+import { rk4 } from '../../sims-kit/rk4'
 
 /** Ohms, henries, farads */
 export interface Circuit { R: number; L: number; C: number }

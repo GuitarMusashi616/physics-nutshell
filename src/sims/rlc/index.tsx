@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D } from '../../sims-kit'
-import { arrow, clamp, DIM, disc, fixedSteps, handle, layout, line, plot, Row, text, usePlaying, useRefresh, type Box, type Ctx, type Pt } from '../projectile/stage'
+import { arrow, clamp, DIM, disc, fixedSteps, handle, layout, line, plot, Row, text, usePlaying, useRefresh, type Box, type Ctx, type Pt } from '../../sims-kit/stage'
 import { criticalResistance, naturalFrequency, quality, steady, stepCircuit, storedEnergy, type Circuit } from './model'
 
 const VOLTS = 10

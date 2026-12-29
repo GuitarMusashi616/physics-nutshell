@@ -1,4 +1,4 @@
-import { rk4 } from '../projectile/rk4'
+import { rk4 } from '../../sims-kit/rk4'
 
 /** `shape` has unit length. `omega` in rad/s. */
 export interface Mode { omega: number; shape: number[] }

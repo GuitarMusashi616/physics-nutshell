@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D } from '../../sims-kit'
-import { arrow, ball, clamp, DIM, handle, line, near, panel, Row, text, usePlaying, type Box, type Ctx, type Pt } from '../projectile/stage'
+import { arrow, ball, clamp, DIM, handle, line, near, panel, Row, text, usePlaying, type Box, type Ctx, type Pt } from '../../sims-kit/stage'
 import { centreVelocity, crash, kinetic, positions, radius, type Setup, type Vec } from './model'
 
 const BEFORE = 1.6

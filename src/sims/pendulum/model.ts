@@ -1,4 +1,4 @@
-import { rk4 } from '../projectile/rk4'
+import { rk4 } from '../../sims-kit/rk4'
 
 export const G = 9.81
 /** Seconds */

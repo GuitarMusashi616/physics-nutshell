@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { rk4 } from '../projectile/rk4'
+import { rk4 } from '../../sims-kit/rk4'
 import { atAnomaly, circlePeriod, circularSpeed, EARTH, elements, escapeSpeed, hohmann, MU, propagate, trace, type State } from './model'
 
 const r0 = 10000

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D } from '../../sims-kit'
-import { arrow, clamp, disc, handle, line, near, plot, Row, text, usePlaying, type Box, type Ctx, type Pt } from '../projectile/stage'
+import { arrow, clamp, disc, handle, line, near, plot, Row, text, usePlaying, type Box, type Ctx, type Pt } from '../../sims-kit/stage'
 import { image, principalHeights, ray } from './model'
 
 const MAX_OBJECT = 40

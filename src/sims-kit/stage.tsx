@@ -1,6 +1,6 @@
 import { useReducer, useRef, useState, type ReactNode } from 'react'
-import { useReducedMotion } from '../../lib/motion'
-import { SIM, SimButton } from '../../sims-kit'
+import { useReducedMotion } from '../lib/motion'
+import { SIM, SimButton } from './index'
 
 /** Drawing and layout helpers shared by the mechanics, waves, fields and light sims. */
 

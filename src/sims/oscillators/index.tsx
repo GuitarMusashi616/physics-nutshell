@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D } from '../../sims-kit'
-import { arrow, ball, clamp, DIM, disc, fixedSteps, handle, layout, line, panel, plot, Row, text, usePlaying, useRefresh, type Box, type Ctx, type Pt } from '../projectile/stage'
+import { arrow, ball, clamp, DIM, disc, fixedSteps, handle, layout, line, panel, plot, Row, text, usePlaying, useRefresh, type Box, type Ctx, type Pt } from '../../sims-kit/stage'
 import { displacements, normalModes, phaseLag, response, stepDriven, toModes } from './model'
 
 const COLORS = [SIM.cyan, SIM.orange, SIM.violet, SIM.green]

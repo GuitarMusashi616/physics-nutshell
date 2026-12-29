@@ -1,4 +1,4 @@
-import { rk4 } from './rk4'
+import { rk4 } from '../../sims-kit/rk4'
 
 /** Gravity in m/s², air density at the surface in kg/m³ */
 export const WORLDS = {

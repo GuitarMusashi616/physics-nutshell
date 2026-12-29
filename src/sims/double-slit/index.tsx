@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D } from '../../sims-kit'
-import { clamp, DIM, line, plot, Row, text, usePlaying, useRefresh, type Ctx, type Pt } from '../projectile/stage'
+import { clamp, DIM, line, plot, Row, text, usePlaying, useRefresh, type Ctx, type Pt } from '../../sims-kit/stage'
 import { envelopeEdge, fringeSpacing, intensity, sampler, wavelengthColor, type Setup, type Slits } from './model'
 
 /** Half the width of the screen, in mm */

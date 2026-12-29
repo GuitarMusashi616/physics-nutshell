@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D } from '../../sims-kit'
-import { ball, clamp, disc, fixedSteps, handle, layout, line, near, plot, Row, text, usePlaying, useRefresh, type Box, type Ctx, type Pt } from '../projectile/stage'
+import { ball, clamp, disc, fixedSteps, handle, layout, line, near, plot, Row, text, usePlaying, useRefresh, type Box, type Ctx, type Pt } from '../../sims-kit/stage'
 import { bobGap, doubleEnergy, exactPeriod, G, singleEnergy, smallPeriod, STEP, stepDouble, stepSingle } from './model'
 
 const RAD = Math.PI / 180

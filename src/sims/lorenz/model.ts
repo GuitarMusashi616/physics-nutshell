@@ -1,4 +1,4 @@
-import { rk4 } from '../projectile/rk4'
+import { rk4 } from '../../sims-kit/rk4'
 
 export interface Params { sigma: number; rho: number; beta: number }
 export const CLASSIC: Params = { sigma: 10, rho: 28, beta: 8 / 3 }

@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D } from '../../sims-kit'
-import { ball, clamp, DIM, disc, handle, line, near, plot, Row, text, usePlaying, useRefresh, type Box, type Ctx, type Pt } from '../projectile/stage'
+import { ball, clamp, DIM, disc, handle, line, near, plot, Row, text, usePlaying, useRefresh, type Box, type Ctx, type Pt } from '../../sims-kit/stage'
 import { harmonic, intensity, pathDifference, ripple, rippleHeight, stringPeak, stringWaves, waveSpeed, type End } from './model'
 
 export default function Waves() {

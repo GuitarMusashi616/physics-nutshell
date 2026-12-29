@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D } from '../../sims-kit'
 import { BALLS, bestAngle, dragFactor, fly, sampleAt, WORLDS, type Ball, type Flight, type World } from './model'
-import { arrow, ball as drawBall, clamp, DIM, disc, handle, line, near, Row, text, ticks, usePlaying, type Ctx, type Pt } from './stage'
+import { arrow, ball as drawBall, clamp, DIM, disc, handle, line, near, Row, text, ticks, usePlaying, type Ctx, type Pt } from '../../sims-kit/stage'
 
 const SCENERY: Record<World, { sky: [string, string]; ground: [string, string]; stars: number }> = {
   earth: { sky: ['#070918', '#1b4470'], ground: ['#1d5a45', '#0a1f22'], stars: 0.35 },

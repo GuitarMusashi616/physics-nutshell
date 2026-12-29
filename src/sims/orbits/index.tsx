@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D } from '../../sims-kit'
-import { arrow, ball, clamp, DIM, disc, handle, line, near, Row, text, ticks, usePlaying, useRefresh, type Ctx, type Pt } from '../projectile/stage'
+import { arrow, ball, clamp, DIM, disc, handle, line, near, Row, text, ticks, usePlaying, useRefresh, type Ctx, type Pt } from '../../sims-kit/stage'
 import { circlePeriod, circularSpeed, EARTH, elements, escapeSpeed, hohmann, propagate, trace, type State, type Vec } from './model'
 
 const WEDGES = 12

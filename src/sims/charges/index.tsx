@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D } from '../../sims-kit'
-import { arrow, ball, clamp, DIM, line, near, Row, text, type Ctx, type Pt } from '../projectile/stage'
+import { arrow, ball, clamp, DIM, line, near, Row, text, type Ctx, type Pt } from '../../sims-kit/stage'
 import { assemblyEnergy, contour, field, fieldLines, potential, type Charge, type Vec } from './model'
 
 const HALF_W = 14
