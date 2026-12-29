@@ -9,7 +9,7 @@ export default {
     concepts: [
       { title: 'Mostly empty space', body: r`The nucleus is around 1/100,000 of the atom's width yet holds more than 99.9% of the mass. If the atom were a stadium, the nucleus would be a pea at the centre.` },
       { title: 'Protons, neutrons, isotopes', body: r`Carbon always has 6 protons. Carbon-12 and carbon-14 differ by two neutrons, which changes the mass and the stability of the nucleus but hardly affects the chemistry.` },
-      { title: 'Shells and subshells', body: r`Shell $n$ contains subshells s, p, d and f with room for 2, 6, 10 and 14 electrons. An orbital is a region where the electron is likely to be found, not a track it follows.` },
+      { title: 'Shells and subshells', body: r`Shell $n$ has $n$ subshells: the first has only s, the second s and p, the third s, p and d. The s, p, d and f subshells have room for 2, 6, 10 and 14 electrons. An orbital is a region where the electron is likely to be found, not a track it follows.` },
       { title: 'Filling rules', body: r`Take the lowest energy first; allow at most two electrons per orbital, with opposite spins; and spread out over orbitals of equal energy before pairing up. Nitrogen is $1s^2\,2s^2\,2p^3$ with three unpaired electrons.` },
       { title: 'Light from jumps', body: r`An electron that drops to a lower level gives off a photon carrying exactly the energy difference. Each element therefore has its own set of colours, a fingerprint you can read across a room or a galaxy.` },
       { title: 'Photoelectron spectra', body: r`Hit atoms with energetic photons and measure how much energy it takes to remove each electron. The peaks line up with subshells, and their heights count the electrons in them.` },
@@ -54,7 +54,7 @@ export default {
   },
 
   'chemical-bonds': {
-    hook: r`Diamond and pencil lead are both pure carbon; only the way the atoms are bonded makes one the hardest natural material and the other soft enough to write with.`,
+    hook: r`Diamond and graphite are both pure carbon; only the way the atoms are bonded makes one the hardest natural material and the other soft enough to write with.`,
     summary: r`Atoms bond because the bonded arrangement has lower energy than the separate atoms. In ionic compounds electrons are transferred, and the resulting ions attract; in covalent ones, electrons are shared between nuclei; in metals, they are shared among all the atoms at once. The difference in electronegativity tells you roughly where a bond lies between equal sharing and full transfer.`,
     concepts: [
       { title: 'Ionic', body: r`Table salt is a lattice in which each ion is surrounded by six of the opposite charge, with no separate NaCl molecules. Strong attraction in every direction gives high melting points, 801 °C in this case.` },
@@ -154,7 +154,7 @@ export default {
 
   'solutions-gases': {
     hook: r`Divers must rise slowly because nitrogen dissolved in their blood under pressure can come out as bubbles, just as carbon dioxide does from an opened bottle of soda.`,
-    summary: r`Gas particles are so far apart that their identity hardly matters: volume, pressure and temperature depend only on how many moles there are. In a mixture each gas contributes its own share of the pressure. Solutions are counted by concentration, moles per litre, and some of their properties, such as freezing point, also depend mainly on how many particles are dissolved rather than which ones.`,
+    summary: r`Gas particles are so far apart that their identity hardly matters: the relation between volume, pressure and temperature depends only on how many moles there are. In a mixture each gas contributes its own share of the pressure. Solutions are counted by concentration, moles per litre, and some of their properties, such as freezing point, also depend mainly on how many particles are dissolved rather than which ones.`,
     concepts: [
       { title: 'Molar volume', body: r`One mole of any gas near ideal conditions fills 22.4 L at 0 °C and 1 atm. That is 2 g of hydrogen or 44 g of carbon dioxide, which is why carbon dioxide sinks in air.` },
       { title: 'Partial pressures', body: r`Each gas pushes as if it were alone. Air is 21% oxygen, so at 1 atm the oxygen supplies 0.21 atm, and on a high mountain the fraction is the same but the total is smaller.` },
@@ -186,7 +186,7 @@ export default {
       { title: 'Calorimetry', body: r`Run the reaction in a known amount of water and read the thermometer. If 100 g of water warms by 10 °C, the reaction gave off about 4.2 kJ.` },
       { title: "Hess's law", body: r`Enthalpy change is the same by any route. Reverse a reaction and the sign flips; double it and the value doubles.` },
       { title: 'Enthalpies of formation', body: r`These are tabulated for making one mole of a compound from its elements in their usual forms, which count as zero. Any reaction's $\Delta H$ is products minus reactants.` },
-      { title: 'Estimating from bonds', body: r`Add the energies of the bonds broken and subtract those formed. Table values are averages over many molecules, so expect the answer to be good to several percent, for gases.` },
+      { title: 'Estimating from bonds', body: r`Add the energies of the bonds broken and subtract those formed. Table values are averages over many molecules, so expect an estimate, for gases only: often within about 10%, but worse when $\Delta H$ is small.` },
     ],
     equations: [
       { tex: r`q = mc\,\Delta T`, label: r`Heat absorbed by the water in a calorimeter`, vars: r`$q$: heat (J); $m$: mass (g); $c$: specific heat, 4.18 J/(g °C) for water; $\Delta T$: temperature rise (°C)` },

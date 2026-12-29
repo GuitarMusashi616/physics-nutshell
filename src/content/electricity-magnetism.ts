@@ -59,7 +59,7 @@ export default {
       { title: 'Flux', body: r`Only the part of the field at right angles to the surface counts, like rain through a window frame. Tilt the frame edge-on and nothing goes through.` },
       { title: 'Only enclosed charge counts', body: r`An outside charge sends as many lines in as out, so its net flux is zero. It still affects the field on the surface.` },
       { title: 'Using symmetry', body: r`For a charged ball the field must point straight out and depend only on distance. Then the flux is just $E\times4\pi r^2$, and one division gives $E$.` },
-      { title: 'Point, line, sheet', body: r`The field falls as $1/r^2$ from a point, as $1/r$ from a long line, and not at all from a wide sheet. Lines spread out in three, two or no directions.` },
+      { title: 'Point, line, sheet', body: r`The field falls as $1/r^2$ from a point, as $1/r$ from a long line, and not at all from a wide sheet. The lines spread out sideways in two directions, one or none, which matches the power of $r$.` },
       { title: 'Charge on conductors', body: r`Draw the surface just inside the metal, where $E = 0$: no flux, so no net charge within. Any excess charge sits on the outside surface.` },
     ],
     equations: [
@@ -133,7 +133,7 @@ export default {
       { title: 'Slow drift, fast signal', body: r`Charge fills the wire already, like water in a full pipe. The electrons drift at a fraction of a millimetre per second, but the field that sets them moving spreads at nearly the speed of light.` },
       { title: 'Resistance', body: r`It grows with length and shrinks with thickness. Ohm's law is a property of some materials, not a law of nature; a diode or a lamp filament does not follow it.` },
       { title: "Kirchhoff's rules", body: r`The junction rule is conservation of charge; the loop rule is conservation of energy. Guess a current's direction, and a negative answer simply means that it flows the other way.` },
-      { title: 'Series and parallel', body: r`In series the current is shared and resistances add. In parallel the voltage is shared, and each new branch gives another route, so the total resistance falls.` },
+      { title: 'Series and parallel', body: r`In series the same current passes through every resistor, and resistances add. In parallel every branch has the same voltage across it, and each new branch gives another route, so the total resistance falls.` },
       { title: 'Power', body: r`At 120 V a 1,200 W kettle draws 10 A. Thin wires carry the same current with more resistance, and so they get hot, which is why fuses exist.` },
       { title: 'Internal resistance', body: r`A real battery acts like an ideal one with a small resistor inside. Draw a large current and part of the voltage is lost there, which is why headlights dim as a car starts.` },
     ],
@@ -146,7 +146,7 @@ export default {
     misconception: r`"Current is used up by the bulb." Exactly as much flows out as flows in. What the bulb takes is energy: each coulomb leaves at a lower potential than it had on arriving.`,
     quiz: [
       { q: r`Two identical bulbs are in series with an ideal battery. You connect a plain wire across one of them. What happens to the other? (Treat bulb resistance as constant.)`, choices: ['It goes out', 'It stays as bright', 'It shines with 4 times the power', 'It shines with twice the power'], answer: 2, why: r`The wire bypasses one bulb, so the other gets the full voltage, twice what it had. Power goes as $V^2$, so it quadruples. The bypassed bulb goes dark.` },
-      { q: r`Two bulbs are marked 60 W and 100 W, both rated for 120 V. You connect them in series across 120 V. Which is brighter?`, choices: ['The 100 W bulb', 'The 60 W bulb', 'They are equal, since they carry the same current', 'Neither lights at all'], answer: 1, why: r`The 60 W bulb has the higher resistance ($R = V^2/P$). In series the current is shared, so $I^2R$ is larger for it. The rating holds only when each bulb gets its full 120 V.` },
+      { q: r`Two bulbs are marked 60 W and 100 W, both rated for 120 V. You connect them in series across 120 V. Which is brighter?`, choices: ['The 100 W bulb', 'The 60 W bulb', 'They are equal, since they carry the same current', 'Neither lights at all'], answer: 1, why: r`The 60 W bulb has the higher resistance ($R = V^2/P$). In series both carry the same current, so $I^2R$ is larger for it. The rating holds only when each bulb gets its full 120 V.` },
       { q: r`You plug more and more appliances into sockets on the same household circuit. What happens?`, choices: ['Total resistance falls and total current rises', 'Total resistance rises and total current falls', 'The current is shared, so each gets less', 'The voltage is divided equally among them'], answer: 0, why: r`Sockets are wired in parallel. Each appliance gets the full voltage and draws its own current, and the supply wires carry the sum, until the breaker trips. The other answers describe a series connection.` },
     ],
     leadsTo: r`Ampère's Law & Field Sources finds the magnetic field of a current. RC, RL & RLC Circuits adds time, and Electrons in Metals explains where resistance comes from.`,
@@ -257,7 +257,7 @@ export default {
 
   'em-waves': {
     hook: r`Two constants measured on a laboratory bench with charges and coils combine to give the speed of light.`,
-    summary: r`Four equations hold everything about classical electricity and magnetism. Maxwell saw that they were inconsistent unless a changing electric field also makes a magnetic field. With that term added, the two fields can sustain each other and travel through empty space at $1/\sqrt{\mu_0\varepsilon_0}$, which is $3.00\times10^8$ m/s. Light is such a wave, and so are radio, X-rays and the warmth you feel from a fire.`,
+    summary: r`Four equations hold everything about classical electricity and magnetism. The older laws were inconsistent for changing currents until Maxwell added a term: a changing electric field also makes a magnetic field. With that term added, the two fields can sustain each other and travel through empty space at $1/\sqrt{\mu_0\varepsilon_0}$, which is $3.00\times10^8$ m/s. Light is such a wave, and so are radio, X-rays and the warmth you feel from a fire.`,
     concepts: [
       { title: 'The four equations', body: r`Charges make electric fields. There are no magnetic charges. Changing magnetic fields make electric ones, and currents and changing electric fields make magnetic ones.` },
       { title: 'Displacement current', body: r`Between the plates of a charging capacitor no charge flows, yet there is a magnetic field, just as around the wires. The growing electric field takes over from the current.` },
