@@ -8,7 +8,7 @@ import type { Quality } from '../lib/store'
 import { damp, time } from './clock'
 import { BILLBOARD, color, glow, NOISE } from './glsl'
 import { setHotGalaxy } from './hot'
-import { Marker } from './labels'
+import { Marker } from './markers'
 import { random } from './seeded'
 import { useMapStatus } from './status'
 

@@ -2,7 +2,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import { current, go, parent, useRoute } from '../lib/route'
 import { clamp } from './flight'
-import { markerAt, markerNear } from './labels'
+import { markerAt, markerNear } from './markers'
 import { rig } from './rig'
 
 /** Pixels a pointer may wander and still count as a click */
