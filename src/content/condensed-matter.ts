@@ -110,7 +110,7 @@ export default {
       },
       {
         q: t`Why do the free electrons in copper add so little to its heat capacity at room temperature?`,
-        choices: [t`There are far fewer of them than atoms`, t`Most are deep in the Fermi sea with no empty states within reach of $k_BT$`, t`Electrons are too light to hold thermal energy`, t`They are moving too fast to absorb energy`],
+        choices: [t`There are far fewer of them than atoms`, t`Most have no empty state within reach of $k_BT$`, t`Electrons are too light to hold thermal energy`, t`They are moving too fast to absorb energy from the lattice`],
         answer: 1,
         why: t`Copper has about one free electron per atom, so a classical gas would add $\tfrac32R$ per mole. Pauli allows only those within about $k_BT$ of the edge, under 1%, to respond.`,
       },
@@ -231,7 +231,7 @@ export default {
       },
       {
         q: t`An ordinary piece of iron attracts no paper clips, though it is far below its Curie temperature. Why?`,
-        choices: [t`Its spins are randomly oriented, atom by atom`, t`Its domains point in different directions, so their fields cancel outside`, t`Iron is magnetic only while a current flows`, t`Its exchange interaction has faded with age`],
+        choices: [t`Its spins are randomly oriented, atom by atom`, t`Its domains point in different directions`, t`Iron is magnetic only while a current flows`, t`Its exchange interaction has faded with age`],
         answer: 1,
         why: t`Inside each domain, millions of spins or more are aligned. An outside field makes some domains grow at the expense of others. Atom-by-atom randomness describes iron above 1043 K.`,
       },
@@ -312,13 +312,13 @@ export default {
       },
       {
         q: t`Why must conducting states appear at the boundary between a topological insulator and ordinary vacuum?`,
-        choices: [t`Surfaces are always dirty, and dirt conducts`, t`Atoms at the surface have lost their electrons`, t`Air supplies extra charge carriers`, t`The invariant differs on the two sides, and it can change only where the gap closes`],
+        choices: [t`Surfaces are always contaminated, and the dirt conducts`, t`Atoms at the surface have lost their electrons`, t`Air supplies extra charge carriers`, t`The invariant can change only where the gap closes`],
         answer: 3,
         why: t`Somewhere between the two the gap has to go to zero, so there are states available at every energy inside it. Cleaning or rearranging the surface moves them but does not remove them. Ordinary surface states can be removed.`,
       },
       {
         q: t`In a quantum Hall bar, current at the top edge flows only to the right and at the bottom edge only to the left. Why can an impurity at the top edge not cause resistance?`,
-        choices: [t`Impurities repel each other`, t`There is no state on that edge into which an electron could be scattered backwards`, t`The electrons move too fast to notice it`, t`The magnetic field destroys the impurity`],
+        choices: [t`Impurities at an edge are pushed into the interior`, t`That edge has no states going the other way`, t`The electrons move too fast to notice it`, t`The magnetic field cancels the impurity's charge`],
         answer: 1,
         why: t`To turn back, an electron would have to cross the insulating interior to the other edge, and in a wide sample the chance is vanishingly small. In an ordinary wire right-moving and left-moving states share the same place.`,
       },
