@@ -24,7 +24,7 @@ export default {
       { q: r`Charges $+q$ and $+4q$ are fixed a distance $d$ apart. Where along the line between them would a third charge feel no force?`, choices: [r`$d/2$ from $+q$`, r`$d/5$ from $+q$`, r`$2d/3$ from $+q$`, r`$d/3$ from $+q$`], answer: 3, why: r`Balance needs $1/x^2 = 4/(d-x)^2$, so $d - x = 2x$ and $x = d/3$. The charge that is 4 times larger must be 2 times further, not 4 times, because of the square.` },
       { q: r`A neutral metal ball hangs from a thread. You bring a positively charged rod near it without touching. What happens?`, choices: ['Nothing, since the ball is neutral', 'It is attracted to the rod', 'It is repelled by the rod', 'It is attracted only if the ball is iron'], answer: 1, why: r`Electrons in the ball shift to the side near the rod, leaving the far side positive. The near charges are closer, so attraction beats repulsion. This has nothing to do with magnetism.` },
     ],
-    leadsTo: r`Electric Fields recasts the force as a property of space. Chemical Bonding and nearly every everyday force between materials is Coulomb's law at work inside atoms.`,
+    leadsTo: r`Electric Fields recasts the force as a property of space. Much later, Spectra & the Bohr Atom puts the same force between a proton and an electron and gets the colours of hydrogen.`,
   },
 
   'electric-field': {
