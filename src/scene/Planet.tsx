@@ -41,7 +41,7 @@ function auraMaterial(air: THREE.Color, radius: number) {
         vec3 m = vec3(0.0);
         if (uStatus > 3.5) {
           float up = max(q.y, 0.0) / 3.0, wide = 0.42 + up * 0.4;
-          float beam = exp(-pow(q.x / wide, 2.0) * 2.5) * smoothstep(0.0, 0.25, up) * pow(1.0 - min(up, 1.0), 1.5);
+          float beam = exp(-pow(abs(q.x) / wide, 2.0) * 2.5) * smoothstep(0.0, 0.25, up) * pow(1.0 - min(up, 1.0), 1.5);
           float rungs = pow(0.5 + 0.5 * sin(q.y * 9.0 - uTime * 3.4), 6.0);
           float ping = fract(uTime * 0.3);
           m += READY * (beam * (0.9 + 1.5 * rungs) + ring(d, 1.24, 0.03) + ring(d, 1.5, 0.018) * 0.7
@@ -54,11 +54,11 @@ function auraMaterial(air: THREE.Color, radius: number) {
           float mark = max(smoothstep(0.02, 0.0, max(abs(e.x) - 0.045, abs(e.y - 0.07) - 0.125)), smoothstep(0.075, 0.055, length(e + vec2(0.0, 0.17))));
           m += GAP * ring(d, 1.42, 0.05) * dash * (1.25 + 0.6 * cos(uTime * 2.83)) * sign * (1.0 - badge);
           m += GAP * ring(d, 1.45 + pulse * 1.5, 0.03 + 0.05 * pulse) * pow(1.0 - pulse, 1.6) * 1.2 * sign;
-          m += GAP * exp(-pow((d - 1.4) * 3.0, 2.0)) * 0.14;
+          m += GAP * exp(-pow(abs(d - 1.4) * 3.0, 2.0)) * 0.14;
           m = mix(m, GAP * 1.4 * (1.0 - mark), badge);
         } else if (uStatus > 1.5) {
           float rays = pow(0.5 + 0.5 * cos(a * 6.28318 * 8.0), 24.0) * smoothstep(1.4, 1.46, d) * smoothstep(1.78, 1.5, d);
-          m += SOLID * (ring(d, 1.36, 0.03) * 1.1 + rays + exp(-pow((d - 1.36) * 5.0, 2.0)) * 0.26) * sign;
+          m += SOLID * (ring(d, 1.36, 0.03) * 1.1 + rays + exp(-pow(abs(d - 1.36) * 5.0, 2.0)) * 0.26) * sign;
         } else if (uStatus > 0.5) {
           float left = smoothstep(0.02, -0.02, q.x);
           m += RUSTY * (ring(d, 1.44, 0.018) + ring(d, 1.35, 0.1) * left * 0.75) * 0.75 * sign;

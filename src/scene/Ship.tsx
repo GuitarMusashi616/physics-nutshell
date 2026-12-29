@@ -75,7 +75,7 @@ export function Ship({ route, home }: { route: Route; home: Home }) {
       void main() {
         float soft = pow(abs(dot(normalize(vN), normalize(vV))), 1.5);
         vec3 c = mix(vec3(1.0, 0.95, 0.75), vec3(0.15, 0.6, 1.0), smoothstep(0.0, 0.6, vBack));
-        gl_FragColor = vec4(c * soft * pow(1.0 - vBack, 1.4) * (1.2 + 1.6 * uPush), 1.0);
+        gl_FragColor = vec4(c * soft * pow(max(1.0 - vBack, 0.0), 1.4) * (1.2 + 1.6 * uPush), 1.0);
       }`,
   }), [])
   useEffect(() => () => {

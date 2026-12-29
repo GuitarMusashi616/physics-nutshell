@@ -87,7 +87,7 @@ vec3 cells(vec3 p) {
 float craters(vec3 p) {
   vec3 c = cells(p);
   float r = 0.2 + 0.22 * c.z, d = c.x / r;
-  return (smoothstep(0.7, 1.0, d) - 1.0) * 0.8 + exp(-pow((d - 1.05) * 5.0, 2.0)) * 0.55;
+  return (smoothstep(0.7, 1.0, d) - 1.0) * 0.8 + exp(-pow(abs(d - 1.05) * 5.0, 2.0)) * 0.55;
 }
 vec3 ramp(float t) {
   return t < 0.5 ? mix(uColors[0], uColors[1], smoothstep(0.0, 0.5, t)) : mix(uColors[1], uColors[2], smoothstep(0.5, 1.0, t));
@@ -188,7 +188,7 @@ void main() {
   #endif
 
   vec3 sun = ${SUN_GLSL};
-  float facing = max(dot(normalize(vNormalV), view), 0.0), rim = pow(1.0 - facing, 3.0);
+  float facing = max(dot(normalize(vNormalV), view), 0.0), rim = pow(max(1.0 - facing, 0.0), 3.0);
   float day = smoothstep(-0.25, 1.0, dot(n, sun));
   vec3 lit = col * (0.09 + 1.5 * day) + heat;
   lit += vec3(1.0, 0.95, 0.88) * pow(max(dot(n, normalize(sun + view)), 0.0), 48.0) * shine * 0.8;

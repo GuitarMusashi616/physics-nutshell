@@ -79,7 +79,7 @@ const bellMaterial = new ShaderMaterial({
     }`,
   fragmentShader: /* glsl */ `varying float size; varying vec3 vN; varying vec3 vV; varying float angle;
     void main() {
-      float rim = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.2);
+      float rim = pow(max(1.0 - abs(dot(normalize(vN), normalize(vV))), 0.0), 2.2);
       float rib = smoothstep(0.94, 1.0, abs(cos(angle * 4.0)));
       vec3 c = mix(vec3(0.3, 0.12, 1.0), vec3(1.0, 0.5, 0.06), rim);
       gl_FragColor = vec4(c, (0.04 + 0.8 * rim + 0.1 * rib) * smoothstep(0.02, 0.2, size));${FINISH}
