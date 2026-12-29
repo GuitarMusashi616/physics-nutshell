@@ -51,7 +51,7 @@ export default function Lorenz() {
     })
     const from = Math.max(0, r.t - 40)
     plot(ctx, { x: 1, y: 1, w: w - 2, h: h - 2 }, {
-      title: 'Gap between the two', x: [from, from + 40], y: [Math.min(power, -4) - 1, 2.2], xLabel: 'time', yFormat: (v) => (v % 2 ? '' : v === 0 ? '1' : `10${superscript(v)}`),
+      title: 'Gap between the two', x: [from, from + 40], y: [Math.min(power, -4) - 1, 2.2], xLabel: 'time', yFormat: (v) => (v === 0 ? '1' : `10${superscript(v)}`),
       series: [
         ...(exponent > 0.02 ? [{ points: [[0, power], [100, power + (100 * exponent) / Math.LN10]] as Pt[], color: `${SIM.violet}cc`, dash: [4, 5], label: 'average growth', width: 1.5 }] : []),
         { points: r.gap, color: SIM.yellow },
