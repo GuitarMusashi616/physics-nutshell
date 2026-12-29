@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { useReducedMotion } from '../../lib/motion'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D } from '../../sims-kit'
-import { clipped, curve, DIM, line, plot, sample, text } from '../blackbody/plot'
+import { clipped, curve, DIM, line, plot, sample, text } from '../../sims-kit/chart'
 import { BOHR_NM, energy, LETTERS, meanRadius, nodes, radialDensity, reach, sampleCloud, type Cloud, type Form } from './model'
 
 const POINTS = 50000

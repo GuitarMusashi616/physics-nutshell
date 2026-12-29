@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { useReducedMotion } from '../../lib/motion'
 import { Readout, SIM, SimButton, SimLayout, Slider, Stage2D, useFrameLoop } from '../../sims-kit'
-import { clipped, curve, DIM, dot, line, plot, split, text, type Box, type Plot } from '../blackbody/plot'
+import { clipped, curve, DIM, dot, line, plot, split, text, type Box, type Plot } from '../../sims-kit/chart'
 import { bands, fill, ringPhases, spacing, WELL, type Band } from './model'
 
 const GAP_RANGE = [0.02, 0.8] as const

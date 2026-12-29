@@ -1,4 +1,4 @@
-import { SIM } from '../../sims-kit'
+import { SIM } from './index'
 
 /** Canvas chart helpers shared by the matter, quantum and space sims. */
 export interface Box { x: number; y: number; w: number; h: number }

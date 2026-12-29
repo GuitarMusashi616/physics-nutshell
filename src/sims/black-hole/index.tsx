@@ -2,7 +2,7 @@ import { Canvas } from '@react-three/fiber'
 import { useMemo, useRef, useState } from 'react'
 import { useReducedMotion } from '../../lib/motion'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D, useFrameLoop } from '../../sims-kit'
-import { DIM, dot, line, text } from '../blackbody/plot'
+import { DIM, dot, line, text } from '../../sims-kit/chart'
 import { B_CRITICAL, einsteinAngle, HORIZON, KM_PER_SUN, PHOTON_SPHERE, shadowAngle, traceRay, type Ray } from './model'
 import { FIELD_OF_VIEW, Sky } from './Sky'
 

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { useReducedMotion } from '../../lib/motion'
 import { Readout, SIM, SimButton, SimLayout, Slider, Stage2D, useFrameLoop } from '../../sims-kit'
-import { curve, DIM, dot, line, plot, sample, text, type Box } from '../blackbody/plot'
+import { curve, DIM, dot, line, plot, sample, text, type Box } from '../../sims-kit/chart'
 import { createLattice, exactEnergy, exactMagnetisation, measure, sweep, TC } from './model'
 
 const W = 192

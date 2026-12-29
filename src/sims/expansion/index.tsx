@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { useReducedMotion } from '../../lib/motion'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D, useFrameLoop } from '../../sims-kit'
 import { css, spectralColor } from '../blackbody/model'
-import { clipped, curve, DIM, dot, line, plot, split, text, type Box, type Plot } from '../blackbody/plot'
+import { clipped, curve, DIM, dot, line, plot, split, text, type Box, type Plot } from '../../sims-kit/chart'
 import { at, curvature, history, hubbleTime, type History, type Universe } from './model'
 
 const OURS: Universe = { matter: 0.315, radiation: 0, dark: 0.685, H0: 67.4 }

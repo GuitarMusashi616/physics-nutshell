@@ -6,23 +6,33 @@ export const angleBetween = (a: Vec, b: Vec) => (Math.acos(Math.min(1, Math.max(
 /** A group of electrons round the central atom: a bond, or a lone pair */
 export interface Domain { lone: boolean; at: Vec }
 
-/** Lone pairs push harder, and hardest on each other. Strengths relative to two bonds, by number of lone pairs, fitted to measured angles. */
-const PUSH = [1, 1.4, 2.6]
-const POWER = 6
+/**
+ * Two groups repel as push / distance^power, looked up by how many of the two are lone pairs. Lone pairs are more
+ * spread out, so their push reaches further. Fitted so that every molecule here bends the way it really does:
+ * with one power for all, SF4 opens past 120 degrees instead of closing to 102.
+ */
+const PUSH = [1, 1, 7]
+const POWER = [5.2, 3, 6.5]
 
-const push = (a: Domain, b: Domain) => PUSH[Number(a.lone) + Number(b.lone)]
+const couple = (a: Domain, b: Domain) => Number(a.lone) + Number(b.lone)
 const distance2 = (a: Vec, b: Vec) => Math.max(1e-3, 2 - 2 * dot(a, b))
 
-/** Repulsion between all groups, each pair as 1 / distance^6 */
+/** Total repulsion between all groups */
 export function repulsion(d: Domain[]): number {
   let sum = 0
-  for (let i = 0; i < d.length; i++) for (let j = i + 1; j < d.length; j++) sum += push(d[i], d[j]) / distance2(d[i].at, d[j].at) ** (POWER / 2)
+  for (let i = 0; i < d.length; i++) for (let j = i + 1; j < d.length; j++) {
+    const k = couple(d[i], d[j])
+    sum += PUSH[k] / distance2(d[i].at, d[j].at) ** (POWER[k] / 2)
+  }
   return sum
 }
 
 /** Every group slides along the sphere, away from the others. Forces are relative to the strongest, so `rate` sets the pace. */
 export function relax(d: Domain[], rate: number): Domain[] {
-  const strength = (a: Domain, b: Domain) => push(a, b) / distance2(a.at, b.at) ** (POWER / 2 + 1)
+  const strength = (a: Domain, b: Domain) => {
+    const k = couple(a, b)
+    return (PUSH[k] * POWER[k]) / distance2(a.at, b.at) ** (POWER[k] / 2 + 1)
+  }
   const strongest = Math.max(...d.flatMap((a, i) => d.slice(i + 1).map((b) => strength(a, b))))
   return d.map((a, i) => {
     const f: Vec = [0, 0, 0]

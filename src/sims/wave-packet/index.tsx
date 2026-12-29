@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { useReducedMotion } from '../../lib/motion'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D, useFrameLoop } from '../../sims-kit'
-import { clipped, curve, DIM, dot, line, plot, sample, split, text, type Box, type Plot } from '../blackbody/plot'
+import { clipped, curve, DIM, dot, line, plot, sample, split, text, type Box, type Plot } from '../../sims-kit/chart'
 import { createPacket, DX, expectedTransmission, extent, H2M, HBAR, look, packetK, segments, shares, step, transmission, wavenumbers, xAt, type Scene, type Setup } from './model'
 
 const FS_PER_SECOND = 14

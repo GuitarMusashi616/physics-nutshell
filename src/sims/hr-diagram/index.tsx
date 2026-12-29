@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { useReducedMotion } from '../../lib/motion'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D, useFrameLoop } from '../../sims-kit'
 import { css, glowColor } from '../blackbody/model'
-import { clipped, curve, DIM, dot, line, plot, split, text, type Box, type Plot } from '../blackbody/plot'
+import { clipped, curve, DIM, dot, line, plot, split, text, type Box, type Plot } from '../../sims-kit/chart'
 import { filmLength, newborn, radius, starAt, SUPERNOVA_MASS, track, UNIVERSE_AGE, whiteDwarfMass, whiteDwarfRadius, type Stage, type Star } from './model'
 
 const M_RANGE = [0.1, 25] as const

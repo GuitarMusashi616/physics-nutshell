@@ -3,7 +3,7 @@ import { useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { useReducedMotion } from '../../lib/motion'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D, useFrameLoop } from '../../sims-kit'
-import { clipped, curve, dot, plot, sample, split, text } from '../blackbody/plot'
+import { clipped, curve, dot, plot, sample, split, text } from '../../sims-kit/chart'
 import {
   createGas, DEPTH, equaliseSpeeds, GASES, HEIGHT, idealPressure, KB, maxwellBoltzmann, measuredPressure, speedHistogram, step, temperature,
   thermostat, volume, type Gas,

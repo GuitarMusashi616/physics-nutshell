@@ -5,7 +5,7 @@ import * as THREE from 'three'
 import { useReducedMotion } from '../../lib/motion'
 import { Label } from '../../scene/labels'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D } from '../../sims-kit'
-import { DIM, line, text } from '../blackbody/plot'
+import { DIM, line, text } from '../../sims-kit/chart'
 import { angles, AXES, blochVector, chance, fromVector, GATES, measure, rotate, ZERO, type Axis, type Complex, type Qubit, type Turn, type Vec } from './model'
 
 const TURN_SECONDS = 0.9

@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { useReducedMotion } from '../../lib/motion'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D, useFrameLoop } from '../../sims-kit'
-import { curve, DIM, dot, line, plot, text, type Box, type Plot } from '../blackbody/plot'
+import { curve, DIM, dot, line, plot, text, type Box, type Plot } from '../../sims-kit/chart'
 import { equilibrium, equilibriumK, quotient, rates, react, type Mix } from './model'
 
 const WINDOW = 30

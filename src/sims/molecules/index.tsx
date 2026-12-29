@@ -92,7 +92,7 @@ export default function Molecules() {
           <SimButton onClick={() => setSpin(!spin)}>{spin ? 'Stop turning' : 'Keep turning'}</SimButton>
         </>
       }
-      note="Bonds and lone pairs are all clouds of electrons, and they push each other apart. That alone sets the shape. Drag an atom and let go: it swings back. Compare CO₂ with H₂O, or CH₄ with NH₃: lone pairs are what bend them. The yellow arrow points to the more negative side. In symmetric shapes the pulls cancel, so polar bonds can make a nonpolar molecule. The push strengths are fitted to real angles. Where the two rows differ, as in SF₄, trust the measured one."
+      note="Bonds and lone pairs are all clouds of electrons, and they push each other apart. That alone sets the shape. Drag an atom and let go: it swings back. Compare CO₂ with H₂O, or CH₄ with NH₃: lone pairs are what bend them. The yellow arrow points to the more negative side. In symmetric shapes the pulls cancel, so polar bonds can make a nonpolar molecule. This simple model gets the direction of every squeeze right, but can miss the angle by up to 10°, so trust the measured row."
     />
   )
 }

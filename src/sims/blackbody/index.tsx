@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { useReducedMotion } from '../../lib/motion'
 import { Choice, Readout, SIM, SimButton, SimLayout, Slider, Stage2D } from '../../sims-kit'
 import { css, fractionBelow, glowColor, peakWavelength, planck, randomPhoton, rayleighJeans, SIGMA, spectralColor, visibility, WIEN } from './model'
-import { clipped, curve, DIM, dot, line, plot, sample, text, type Box, type Plot } from './plot'
+import { clipped, curve, DIM, dot, line, plot, sample, text, type Box, type Plot } from '../../sims-kit/chart'
 
 const SUN = 5772
 const T_RANGE = [1500, 15000] as const

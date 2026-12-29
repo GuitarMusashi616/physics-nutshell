@@ -16,8 +16,18 @@ it('finds the ideal shapes from repulsion alone', () => {
 })
 
 it('squeezes water to about 104.5 degrees and ammonia to about 107', () => {
-  near(angles(2, 2), [104.5], 1.5)
-  near(angles(3, 1), [106.7, 106.7, 106.7], 1.5)
+  near(angles(2, 2), [104.5], 2.5)
+  near(angles(3, 1), [106.7, 106.7, 106.7], 2.5)
+})
+
+it('lets lone pairs close the angles beside them, never open them', () => {
+  expect(angles(2, 1)[0]).toBeLessThan(119)
+  // SF4: four angles near 90 degrees, then the one between the two bonds in the lone pair's plane, really 102
+  const seesaw = angles(4, 1)
+  expect(seesaw[3]).toBeLessThan(90)
+  expect(seesaw[4]).toBeLessThan(115)
+  expect(angles(3, 2)[1]).toBeLessThan(90)
+  expect(angles(5, 1)[3]).toBeLessThan(89)
 })
 
 it('sends lone pairs to the middle of five groups, and opposite each other in six', () => {
