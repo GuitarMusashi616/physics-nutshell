@@ -164,7 +164,7 @@ export default {
 
   'electronic-structure': {
     hook: t`New battery materials and drug candidates are now routinely screened on a computer before anyone makes them, using approximations to one equation that cannot be solved directly.`,
-    summary: t`The Schrödinger equation for the electrons in a molecule is known exactly, but its solution depends on three coordinates per electron and becomes unmanageable at once. Practical methods differ in what they give up. Hartree-Fock lets each electron feel only the average of the others. Correlated methods put the missing avoidance back, at steeply rising cost. Density functional theory works with the electron density, a function of just three coordinates, and pushes the difficulty into one unknown term.`,
+    summary: t`The Schrödinger equation for the electrons in a molecule is known exactly, but its solution depends on three coordinates per electron and becomes unmanageable at once. Practical methods differ in what they give up. Hartree-Fock lets each electron feel only the average of the others; correlated methods put the missing avoidance back, at steeply rising cost. Density functional theory works with the electron density, a function of just three coordinates, and pushes the difficulty into one unknown term.`,
     concepts: [
       { title: 'The size problem', body: t`Store the wave function of water's 10 electrons on a coarse grid of 10 points per coordinate and you need $10^{30}$ numbers. No computer will ever hold that, so approximation is forced.` },
       { title: 'Hartree-Fock', body: t`Assume one antisymmetrized product of orbitals and find the best one. Each electron moves in the average field of the rest, which depends on the orbitals, so you iterate until nothing changes.` },
@@ -182,7 +182,7 @@ export default {
     quiz: [
       {
         q: t`Suppose you do a Hartree-Fock calculation with a perfect, infinitely large basis set. How does the energy compare with the exact non-relativistic answer?`,
-        choices: [t`It is exact, because the basis is complete`, t`It is lower, because electrons are treated as independent`, t`It may fall on either side`, t`It is still higher, because one product of orbitals cannot describe electrons avoiding each other`],
+        choices: [t`It is exact, because the basis is complete`, t`It is lower, because electrons are treated as if independent`, t`It may fall on either side`, t`It is higher, because electrons feel only each other's average`],
         answer: 3,
         why: t`Hartree-Fock is variational, so it lies above the exact energy, and the complete basis removes only the basis error. The remaining gap is, by definition, the correlation energy.`,
       },
@@ -228,7 +228,7 @@ export default {
       },
       {
         q: t`A metal binds nitrogen atoms far more strongly than iron does. How good is it likely to be at making ammonia?`,
-        choices: [t`Better, because it splits N$_2$ more easily`, t`Worse, because the nitrogen atoms stay stuck and block the sites`, t`The same, because catalysts do not affect energies`, t`Better, but only at low temperature`],
+        choices: [t`Better, because it splits N$_2$ more easily than iron`, t`Worse, because nitrogen atoms block the sites`, t`The same, because catalysts do not affect energies`, t`Better, but only at low temperature`],
         answer: 1,
         why: t`Splitting N$_2$ would be easy, but adding hydrogen to release NH$_3$ becomes the bottleneck. This is the over-binding side of the volcano.`,
       },
