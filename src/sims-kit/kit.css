@@ -2,6 +2,8 @@
 .sim-stage { position: relative; min-height: 0; background: #070918; }
 .sim-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .sim-controls { display: flex; flex-direction: column; gap: 16px; padding: 20px; overflow-y: auto; border-left: 1px solid var(--line); }
+/* Keep wrapped button text inside its button instead of squeezing the column to fit */
+.sim-controls > * { flex-shrink: 0; }
 .sim-slider { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; font-size: 14px; }
 .sim-slider output { color: var(--accent); font-variant-numeric: tabular-nums; }
 .sim-slider input { grid-column: 1 / -1; width: 100%; min-height: 24px; accent-color: var(--accent); }
