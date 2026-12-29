@@ -24,13 +24,13 @@ export default {
     quiz: [
       {
         q: t`Can a single photon of 2 MeV turn into an electron and a positron in empty space?`,
-        choices: [t`Yes, since it has more than the 1.022 MeV needed`, t`Yes, but only if its polarization is right`, t`No, energy and momentum cannot both be conserved without another body nearby`, t`No, because photons have no charge`],
+        choices: [t`Yes, since it has more than the 1.022 MeV that is needed`, t`Yes, but only if its polarization is right`, t`No, because momentum could not be conserved`, t`No, because photons have no charge`],
         answer: 2,
         why: t`In the frame where the pair has zero total momentum the photon would need zero momentum too, and so zero energy. A nucleus nearby can absorb the momentum, and that is where pair production takes place. Charge is no obstacle, as the pair has none in total.`,
       },
       {
         q: t`Why does the Dirac wave function have four components, when two are enough for the spin of an electron?`,
-        choices: [t`Two spin states each for the particle and its antiparticle`, t`One for each dimension of spacetime`, t`Three for space and one for spin`, t`Four possible values of spin`],
+        choices: [t`It covers the antiparticle as well`, t`One for each dimension of spacetime`, t`Three for space and one for spin`, t`Four possible values of spin`],
         answer: 0,
         why: t`It is a coincidence that the number matches the dimensions of spacetime. In two space dimensions two components are enough, for example. The components of a spinor do not transform like those of a four-vector either.`,
       },
@@ -111,7 +111,7 @@ export default {
       },
       {
         q: t`In field theory, why are any two electrons exactly alike?`,
-        choices: [t`They were all made at the same time in the Big Bang`, t`They are excitations of one field and have no features beyond momentum and spin`, t`They exchange properties whenever they meet`, t`Differences exist but are too small to measure`],
+        choices: [t`They were all made at the same time in the Big Bang`, t`They are excitations of one and the same field`, t`They exchange properties whenever they meet`, t`Differences exist but are far too small to measure`],
         answer: 1,
         why: t`"Two electrons" means that two modes of the electron field each hold one quantum, just as "two steps up" a ladder have no individual identity. An electron made today in a decay is the same as any other.`,
       },
@@ -158,7 +158,7 @@ export default {
       },
       {
         q: t`An electron and a positron annihilate into one virtual photon, which becomes a muon pair. What is odd about that photon?`,
-        choices: [t`It travels faster than light`, t`It has energy but no momentum in the centre-of-mass frame, which no real photon can have`, t`It violates conservation of energy for a short time`, t`It carries electric charge`],
+        choices: [t`It travels faster than light`, t`It can have energy but no momentum`, t`It violates conservation of energy for a short time`, t`It carries electric charge`],
         answer: 1,
         why: t`$q^2=s>0$, whereas a real photon has $q^2=0$. Energy and momentum are conserved exactly at both vertices. The idea of "borrowing energy" belongs to an older way of organizing the calculation.`,
       },
@@ -186,13 +186,13 @@ export default {
     quiz: [
       {
         q: t`Two beams of gluons would scatter off each other strongly, while two beams of light hardly do. What is the root of the difference?`,
-        choices: [t`Gluons are heavier than photons`, t`Gluons have spin 1 and photons do not`, t`Gluons carry colour, the charge they couple to, while photons carry no electric charge`, t`Gluons move more slowly than light`],
+        choices: [t`Gluons are heavier than photons`, t`Gluons have spin 1 and photons do not`, t`Gluons carry the charge they couple to`, t`Gluons move more slowly than light`],
         answer: 2,
         why: t`Both are massless and have spin 1. The non-commuting symmetry of colour puts gluon-gluon vertices into the Lagrangian. Light scatters off light only through loops of charged particles, an extremely weak effect.`,
       },
       {
         q: t`Suppose nature had 20 types of light quark. According to $\alpha_s\propto1/[(33-2n_f)\ln(Q^2/\Lambda^2)]$, what would change?`,
-        choices: [t`Nothing, since the number of quarks does not matter`, t`Asymptotic freedom would be lost: the coupling would grow at high energy`, t`The coupling would fall even faster at high energy`, t`Gluons would become massive`],
+        choices: [t`Nothing, since gluons carry the strong force`, t`The coupling would grow at high energy`, t`The coupling would fall even faster at high energy`, t`Gluons would become massive`],
         answer: 1,
         why: t`$33-2n_f$ becomes negative for $n_f\ge17$. Quark loops screen colour as electron loops screen electric charge, while gluon loops do the opposite, and with six types the gluons win.`,
       },
@@ -238,7 +238,7 @@ export default {
       },
       {
         q: t`A Higgs boson of 125 GeV decays most often to a bottom quark and antiquark. Why not to top quarks (173 GeV each), which couple most strongly?`,
-        choices: [t`A pair of real top quarks is heavier than the Higgs boson`, t`Top quarks do not feel the Higgs field`, t`Bottom quarks have more colours`, t`Top quarks carry electric charge`],
+        choices: [t`A top pair outweighs the Higgs boson`, t`Top quarks do not feel the Higgs field`, t`Bottom quarks have more colours`, t`Top quarks carry electric charge`],
         answer: 0,
         why: t`The decay is forbidden by energy conservation. Bottom is the heaviest fermion with $2m<125$ GeV, and it takes about 58% of the decays. The top still matters, through loops, in how the Higgs is made.`,
       },
@@ -278,7 +278,7 @@ export default {
       },
       {
         q: t`Why do a fluid near its critical point and a uniaxial magnet share the same critical exponents?`,
-        choices: [t`Their molecules interact by the same force`, t`They have the same critical temperature`, t`It is a coincidence of the measured values`, t`Details such as the type of molecule shrink away under repeated coarse-graining`],
+        choices: [t`Their atoms and molecules attract by the same law of force`, t`They have the same critical temperature`, t`It is a coincidence of the measured values`, t`Coarse-graining washes out the details that differ`],
         answer: 3,
         why: t`What remains is the dimension of space and the symmetry of the order parameter: a single number, density or magnetization, that can go up or down. Both flow to the same fixed point, that of the Ising model.`,
       },
@@ -312,13 +312,13 @@ export default {
       },
       {
         q: t`The LHC reaches 13.6 TeV. By about what factor would a collider's energy have to grow to reach the Planck energy directly?`,
-        choices: [t`About a thousand`, t`About a million`, t`About a billion ($10^9$)`, t`About a million billion ($10^{15}$)`],
+        choices: [t`About $10^3$`, t`About $10^6$`, t`About $10^9$`, t`About $10^{15}$`],
         answer: 3,
         why: t`$1.2\times10^{19}\ \mathrm{GeV}/1.4\times10^4\ \mathrm{GeV}\approx9\times10^{14}$. With LHC magnets the ring would be a few thousand light-years round. So people look for indirect signs, in the early universe and in precision experiments.`,
       },
       {
         q: t`Why can gravity not be made into a fundamental quantum theory by the methods that worked for electrodynamics?`,
-        choices: [t`Each order of the calculation needs new constants that must be measured, without end`, t`Gravity is too weak to have quantum effects`, t`Nobody has worked out Feynman rules for gravitons`, t`Gravitons would have to move faster than light`],
+        choices: [t`Each order brings in new constants to be measured`, t`Gravity is too weak to have quantum effects`, t`Nobody has managed to work out Feynman rules for gravitons`, t`Gravitons would have to move faster than light`],
         answer: 0,
         why: t`$G$ has dimensions of 1/energy$^2$, so its loop corrections grow with energy and bring in new kinds of infinity at each step. Only a finite number matter at low energy, but near the Planck scale all do. The Feynman rules themselves have been known since the 1960s.`,
       },
