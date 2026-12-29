@@ -86,6 +86,7 @@ That keeps the site small and avoids asset licences.
 | `src/scene/` | The 3D world and camera | Reads route and store, navigates with `go()` |
 | `src/art/<kind>.tsx` | One 3D model each | Default export component, fits a unit sphere, no lights or canvas |
 | `src/sims/<id>/` | One simulation each | `meta.ts`, `model.ts` (pure, tested), `index.tsx` |
+| `src/sims-kit/` | Controls, stage and chart helpers the sims share | No physics except the RK4 stepper |
 | `src/ui/` | HUD, panels, quiz, onboarding, search, 2D map | DOM only |
 
 Content, art and sims are discovered with `import.meta.glob`, so adding one means adding files
@@ -96,7 +97,8 @@ and never editing a shared registry. That is what lets features be built in para
 - **Correct.** Physics lives in pure functions tested against known results (conserved energy,
   analytic solutions). Every quiz answer comes with its reason. If a sim simplifies, it says so.
 - **Legible.** Labels readable at every level. Text never sits on a busy background without a panel.
-- **Fast.** Instanced geometry, lazy sims and content, capped pixel ratio, and a low-quality mode.
+- **Fast.** Instanced geometry, lazy sims and content, capped pixel ratio, and a low-quality mode. In high
+  quality the map measures itself and gives up edge smoothing, then glow, if the machine cannot keep up.
 - **Reachable.** Keyboard navigation, reduced motion, and a 2D outline of the whole map that works
   without WebGL. Status is never shown by colour alone.
 
@@ -111,7 +113,7 @@ Interactive, with sliders and live readouts, each built around one "what if".
 - **Quantum**: wave packet and tunnelling, hydrogen orbitals, Bloch sphere, blackbody
 - **Space**: HR diagram and stellar life, black-hole light bending, expanding universe, spacetime diagram
 
-## Build plan
+## Build plan (all three steps done, December 2026)
 
 1. **Foundation** (sequential): this document, curriculum graph, contracts, working navigation, deploy.
 2. **Features** (parallel, each on its own branch): world visuals; art; two simulation sets; learning

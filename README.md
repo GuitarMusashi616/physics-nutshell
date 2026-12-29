@@ -8,13 +8,20 @@ A 3D map of physics you can fly through, from high school to the edge of researc
 chemistry, maths and astronomy that connect to it. Courses are galaxies, topics are planets, key
 ideas are moons.
 
+![The whole map: 22 galaxies on one glowing string, with a route to a goal marked in gold](docs/map.png)
+
 Use it to:
 
 - **See the whole field** and how 198 topics in 22 subjects depend on each other.
 - **Find your gaps.** Mark the courses you took and it shows what you missed underneath them.
 - **See what comes next**, or pick a goal and get the shortest route there.
 
+Every topic has a short lesson, a quiz and a 3D model, and there are 25 simulations to play with.
 Your progress stays in your browser.
+
+| Inside a galaxy | On a planet |
+|---|---|
+| ![The planets of Mechanics, each ringed by how well it is known](docs/galaxy.png) | ![The Black Holes topic, with its moons, a wormhole and a lensed black hole](docs/topic.png) |
 
 ## Develop
 
