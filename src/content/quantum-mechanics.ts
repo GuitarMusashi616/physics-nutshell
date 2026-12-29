@@ -77,7 +77,7 @@ export default {
       },
       {
         q: t`An electron in a fixed potential is in an equal superposition of the two lowest energy states. As time passes, which quantity changes?`,
-        choices: [t`The probability of measuring $E_1$`, t`The average position $\langle x\rangle$, in general`, t`The average energy $\langle E\rangle$`, t`The normalization of $\Psi$`],
+        choices: [t`The probability of measuring $E_1$`, t`The average position $\langle x\rangle$`, t`The average energy $\langle E\rangle$`, t`The normalization of $\Psi$`],
         answer: 1,
         why: t`The relative phase between the two parts rotates, so the interference term in $|\Psi|^2$ moves and with it $\langle x\rangle$. The probabilities $|c_n|^2$ are constant, so $\langle E\rangle$ is too.`,
       },
@@ -157,7 +157,7 @@ export default {
       },
       {
         q: t`$\hat A$ and $\hat B$ commute. Which statement follows?`,
-        choices: [t`There is a basis of states in which both have definite values`, t`They have the same eigenvalues`, t`Every state has definite values of both`, t`Measuring $A$ always leaves the state unchanged`],
+        choices: [t`They share a complete set of eigenvectors`, t`They have the same eigenvalues`, t`Every state has a definite value of each of them`, t`Measuring $A$ always leaves the state unchanged`],
         answer: 0,
         why: t`Commuting Hermitian operators can be diagonalized together, so a shared eigenbasis exists. A general state is a superposition of those basis states and need not have a definite value of either.`,
       },
@@ -198,7 +198,7 @@ export default {
       },
       {
         q: t`In hydrogen the 3s and 3d levels have (very nearly) the same energy. In sodium the 3s level lies far below 3d. Why?`,
-        choices: [t`Sodium's nucleus is heavier, so its electrons move more slowly`, t`The 3d orbital of sodium is already full`, t`Electron spin removes the degeneracy in sodium but not in hydrogen`, t`The inner electrons screen the nucleus, and a 3s electron penetrates that screen more than a 3d one`],
+        choices: [t`Sodium's nucleus is heavier, so its electrons orbit more slowly and further in`, t`The 3d orbital of sodium is already full`, t`Electron spin removes the degeneracy in sodium but not in hydrogen`, t`A 3s electron gets inside the screening inner electrons more than a 3d one`],
         answer: 3,
         why: t`The equality needs an exact $1/r$ potential. In sodium the pull is closer to $+11$ near the nucleus and $+1$ far out, so an s electron, which spends time close in, is bound more tightly.`,
       },
@@ -271,7 +271,7 @@ export default {
       },
       {
         q: t`Helium-4 turns superfluid at 2.17 K. Helium-3, chemically identical, has to be cooled about a thousand times further. What is the main reason?`,
-        choices: [t`Helium-4 atoms are heavier, so they move less`, t`Helium-4 atoms are bosons and can share one state; helium-3 atoms are fermions and must first pair up`, t`Helium-3 is radioactive and keeps warming itself`, t`Helium-3 atoms repel each other electrically and helium-4 atoms do not`],
+        choices: [t`Helium-4 atoms are heavier, so they have less zero-point motion`, t`Helium-4 atoms are bosons and can all share one state`, t`Helium-3 is radioactive and keeps warming itself`, t`Helium-3 atoms repel each other electrically and helium-4 atoms do not`],
         answer: 1,
         why: t`Count the constituents: helium-4 has 2 protons, 2 neutrons and 2 electrons (even, a boson). Helium-3 has one neutron fewer (odd, a fermion). Its atoms can only condense after forming fragile pairs. Helium-3 is in fact stable.`,
       },
@@ -357,7 +357,7 @@ export default {
       },
       {
         q: t`A weak electric field $\mathcal E$ shifts hydrogen's ground state in proportion to $\mathcal E^2$, but splits the $n=2$ level in proportion to $\mathcal E$. Why the difference?`,
-        choices: [t`The $n=2$ electron is further out, so it feels a stronger field`, t`At $n=2$, states of opposite parity ($2s$ and $2p$) have essentially equal energy and mix fully`, t`The ground state has no charge distribution for the field to act on`, t`The $n=2$ states have spin and the ground state does not`],
+        choices: [t`The $n=2$ electron is further out, so it feels a stronger field`, t`At $n=2$, states of opposite parity share an energy`, t`The ground state has no charge distribution for the field to act on`, t`The $n=2$ states have spin and the ground state does not`],
         answer: 1,
         why: t`Degenerate $2s$ and $2p$ combine into lopsided states that carry a dipole moment with no cost in energy, giving a linear shift. The ground state is even and isolated, so the field must first induce a dipole. Both levels have spin.`,
       },
@@ -426,7 +426,7 @@ export default {
     quiz: [
       {
         q: t`A two-level atom starts in its ground state and is driven exactly on resonance by a strong laser. After it reaches the excited state with certainty, the laser stays on. Ignoring decay, what happens next?`,
-        choices: [t`It stays excited until it decays`, t`It climbs on to a higher level`, t`It settles at 50% excited`, t`The laser drives it back down to the ground state`],
+        choices: [t`It stays in the excited state`, t`It climbs on to a higher level`, t`It settles at 50% excited`, t`It is driven back down`],
         answer: 3,
         why: t`The drive couples the two states symmetrically, so probability oscillates between them. A 50% steady mixture is what you get when decay or noise washes the oscillation out, and there is no third level at the right energy here.`,
       },
