@@ -1,0 +1,39 @@
+.world canvas { touch-action: none; }
+.world > div { user-select: none; -webkit-user-select: none; }
+
+.marker {
+  --tone: #eaf0ff;
+  position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform;
+  display: grid; justify-items: center; padding: 1px 8px;
+  background: radial-gradient(closest-side, rgb(3 4 11 / 0.5), transparent);
+  width: max-content; opacity: 0; transition: opacity 0.18s;
+  color: var(--tone); font-size: 13px; line-height: 1.25; font-weight: 550; text-align: center; letter-spacing: 0.005em;
+  text-shadow: 0 0 3px #03040b, 0 0 3px #03040b, 0 0 8px #03040b, 0 1px 12px #03040b;
+}
+.marker.is-shown { opacity: 1; }
+.marker.is-hot { --tone: #fff; z-index: 1; }
+.marker > span { display: flex; align-items: center; gap: 5px; }
+.marker b { max-width: 160px; font-weight: inherit; }
+.marker b, .marker small { text-wrap: balance; }
+.marker small { max-width: 190px; color: #b3bfe2; font-size: 11px; font-weight: 500; }
+.marker i { width: 14px; height: 14px; flex: none; filter: drop-shadow(0 0 2px #03040b); }
+.marker svg { display: block; width: 100%; height: 100%; }
+.marker .is-solid { color: var(--solid); }
+.marker .is-rusty { color: var(--rusty); }
+.marker .is-gap { color: var(--gap); }
+.marker .is-ready { color: var(--ready); }
+.marker .is-new { color: var(--new); }
+
+.marker.of-galaxy { font-size: 14px; font-weight: 600; }
+.marker.has-gaps small { color: var(--gap); }
+.marker.on-route small { color: #ffd257; }
+.marker.of-moon { font-size: 12px; color: #d5def8; }
+.marker.of-wormhole small { color: #9fe6ff; }
+
+@media (max-width: 760px) {
+  .marker, .marker.of-galaxy { font-size: 12px; }
+  .marker.of-moon { font-size: 11px; }
+  .marker small { font-size: 10px; }
+  .marker b, .marker small { max-width: 116px; }
+}
+@media (prefers-reduced-motion: reduce) { .marker { transition: none; } }
