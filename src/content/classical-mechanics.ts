@@ -89,7 +89,7 @@ export default {
       { title: 'Three kinds of damping', body: r`Weak damping gives shrinking oscillations. Critical damping returns to rest fastest without overshooting. Beyond that the system creeps back slowly, like a door with too stiff a closer.` },
       { title: 'Transient, then steady', body: r`The starting conditions affect only the part that dies away as $e^{-\beta t}$. What remains has the driver's frequency and an amplitude that does not depend on how you started.` },
       { title: 'Resonance', body: r`With light damping the peak lies close to the natural frequency $\omega_0$. Its height goes as $1/\beta$, so halving the damping doubles the swing.` },
-      { title: 'Quality factor', body: r`$Q = \omega_0/2\beta$ compares the peak's position with its width. A wine glass may have $Q$ of several hundred and a quartz watch crystal tens of thousands.` },
+      { title: 'Quality factor', body: r`$Q = \omega_0/2\beta$ compares the peak's position with its width. A good wine glass may have $Q$ of a few thousand and a quartz watch crystal tens of thousands.` },
       { title: 'Phase lag', body: r`Driven slowly, the mass follows the push. At $\omega_0$ it lags by a quarter cycle, so the push lines up with the velocity and feeds in energy best. Driven fast, it moves opposite to the push.` },
       { title: 'Other driving shapes', body: r`Any periodic push is a Fourier sum of sines, and because the equation is linear you can add up the responses. A sharp tap is the limit in which all frequencies are present.` },
     ],

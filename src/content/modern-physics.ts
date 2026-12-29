@@ -313,9 +313,9 @@ export default {
       },
       {
         q: r`Why does potassium's outermost electron go into 4s and not 3d?`,
-        choices: [r`The 3d subshell is already full`, r`The 4s orbital is smaller than the 3d orbital`, r`The 4s electron penetrates closer to the nucleus and is less screened`, r`The exclusion principle forbids 3d for $Z = 19$`],
+        choices: [r`The 3d subshell is already full`, r`The 4s level lies below 3d in every atom, including hydrogen`, r`The 4s electron penetrates closer to the nucleus and is less screened`, r`The exclusion principle forbids 3d for $Z = 19$`],
         answer: 2,
-        why: r`An s electron has some chance of being found right at the nucleus, inside the screening electrons, and this lowers its energy below 3d. On average 4s is the larger orbital, so size alone would suggest the opposite.`,
+        why: r`An s electron has some chance of being found right at the nucleus, inside the screening electrons, and this lowers its energy below 3d. In hydrogen there are no other electrons to do any screening, and 3d is the lower of the two: $-1.51$ eV against $-0.85$ eV.`,
       },
     ],
     leadsTo: r`Quantum mechanics treats spin and identical particles properly. The exclusion principle goes on to explain metals through quantum statistics, and white dwarfs in astrophysics.`,

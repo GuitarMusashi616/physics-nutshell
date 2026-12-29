@@ -244,7 +244,7 @@ export default {
   },
 
   'maxwell-equations': {
-    hook: r`By adding one small term to Ampère's law so that charge would be conserved, Maxwell found that light is an electromagnetic wave.`,
+    hook: r`Ampère's law needs one small extra term if charge is to be conserved, and with that term in place Maxwell's equations predict that light is an electromagnetic wave.`,
     summary: r`Four equations describe every classical electric and magnetic field. Charges make $\mathbf E$ spread out; nothing makes $\mathbf B$ spread out; a changing $\mathbf B$ makes $\mathbf E$ swirl; and both currents and a changing $\mathbf E$ make $\mathbf B$ swirl. The last piece, Maxwell's addition, is what lets the two fields sustain each other through empty space.`,
     concepts: [
       { title: "Faraday's law", body: r`A changing magnetic field creates an electric field that runs in loops. There is no potential for such a field: a charge can go once round and come back with more energy. Every generator depends on it.` },

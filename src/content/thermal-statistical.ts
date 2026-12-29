@@ -86,7 +86,7 @@ export default {
 
   temperature: {
     hook: r`There are laboratory systems with a temperature below zero on the kelvin scale, and they are hotter than anything with a positive temperature.`,
-    summary: r`Let two objects exchange energy. The total entropy goes up as long as one gains more entropy per joule than the other loses. Exchange stops when both have the same slope of entropy against energy, and that slope is what we call $1/T$. Temperature is therefore a measure of how reluctant a system is to give up energy: a cold object gains a lot of entropy from a joule, and a hot one hardly misses it.`,
+    summary: r`Let two objects exchange energy. The total entropy goes up as long as one gains more entropy per joule than the other loses. Exchange stops when both have the same slope of entropy against energy, and that slope is what we call $1/T$. Temperature is therefore a measure of how readily a system gives up energy: a cold object gains a lot of entropy from a joule and holds on to it, and a hot one hardly misses it.`,
     concepts: [
       { title: 'Slope of S against U', body: r`A system with a steep curve gains many new arrangements from a little energy. It is cold, and it takes energy greedily. As it fills up, the curve usually flattens and it becomes hotter.` },
       { title: 'Measuring entropy', body: r`Turn the definition round: at constant volume $dS = dU/T$. Add heat in small steps, divide each by the temperature and add them up. Tables of entropy in chemistry are made like this.` },
@@ -381,7 +381,7 @@ export default {
     misconception: r`Above the critical temperature the total magnetization is zero, so one might picture the spins as independent and random. Neighbours still tend to agree, and just above $T_c$ there are large patches of up and of down. They cancel overall, but the patches make the system extremely sensitive to a small applied field.`,
     quiz: [
       {
-        q: r`On a square grid, a spin and its four neighbours all point up. What does it cost to flip the one in the middle?`,
+        q: r`On a square grid, each pair of neighbours has energy $-\epsilon$ if the two spins agree and $+\epsilon$ if they differ. A spin and its four neighbours all point up. What does it cost to flip the one in the middle?`,
         choices: [r`$4\epsilon$`, r`$8\epsilon$`, r`$2\epsilon$`, r`Nothing, since up and down are equivalent`],
         answer: 1,
         why: r`Each of the four bonds goes from $-\epsilon$ to $+\epsilon$, a change of $2\epsilon$ each, so $8\epsilon$ in total. The answer $4\epsilon$ counts the lost bonds but not the new unfavourable ones. Flipping every spin in the grid would cost nothing.`,
