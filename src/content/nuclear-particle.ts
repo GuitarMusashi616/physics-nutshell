@@ -28,7 +28,7 @@ export default {
       },
       {
         q: t`Light stable nuclei have about as many neutrons as protons, but lead-208 has 126 neutrons and 82 protons. Why?`,
-        choices: [t`Neutrons are lighter than protons, so they cost less energy`, t`The strong force acts only between neutrons in heavy nuclei`, t`Heavy nuclei capture stray neutrons and cannot lose them`, t`Repulsion between protons builds up across the whole nucleus, while the strong force does not`],
+        choices: [t`Neutrons are lighter than protons, so they cost less energy to add`, t`The strong force acts only between neutrons in heavy nuclei`, t`Heavy nuclei capture stray neutrons and cannot lose them`, t`Every proton repels every other, near or far`],
         answer: 3,
         why: t`Every pair of protons repels, so the Coulomb cost grows as $Z^2$ and pushes the best balance towards neutrons, until the asymmetry term says stop. Neutrons are in fact slightly heavier.`,
       },
@@ -44,7 +44,7 @@ export default {
 
   decays: {
     hook: t`Two alpha emitters can differ in energy by a factor of two and in lifetime by a factor of $10^{24}$, and quantum tunnelling explains why.`,
-    summary: t`An unstable nucleus moves towards lower mass-energy in one of three main ways. In alpha decay a helium nucleus tunnels out. In beta decay a neutron becomes a proton, or the reverse, through the weak interaction, and an electron or positron leaves together with a neutrino. In gamma decay an excited nucleus emits a photon. Each decay is random, with a fixed probability per second, which gives the exponential law for large numbers.`,
+    summary: t`An unstable nucleus moves towards lower mass-energy in one of three main ways. In alpha decay a helium nucleus tunnels out; in beta decay a neutron becomes a proton, or the reverse, through the weak interaction, and an electron or positron leaves together with a neutrino. In gamma decay an excited nucleus emits a photon. Each decay is random, with a fixed probability per second, which gives the exponential law for large numbers.`,
     concepts: [
       { title: 'Alpha: tunnelling', body: t`Inside a heavy nucleus the alpha particle meets a Coulomb barrier of 25 to 30 MeV with only 4 to 9 MeV to spend. Gamow showed in 1928 that the chance of leaking through depends exponentially on that energy.` },
       { title: 'Beta: a third particle', body: t`Electrons from beta decay come out with every energy from zero to a maximum. In 1930 Pauli proposed that an unseen neutral particle carries off the rest. It was detected 26 years later.` },
@@ -113,7 +113,7 @@ export default {
       },
       {
         q: t`Slow neutrons split uranium-235 easily but not uranium-238. What makes the difference?`,
-        choices: [t`Uranium-238 does not absorb neutrons`, t`Uranium-238 has a stronger electrical charge`, t`Adding a neutron to uranium-235 completes a pair, which releases enough extra energy to get over the barrier`, t`Uranium-235 has a lower density`],
+        choices: [t`Uranium-238 does not absorb neutrons`, t`Uranium-238 has more protons, so it repels neutrons`, t`The added neutron completes a pair in uranium-235`, t`Uranium-235 has a lower density`],
         answer: 2,
         why: t`Capture delivers about 6.5 MeV in uranium-235, which becomes even-even uranium-236, and only 4.8 MeV in uranium-238. The barrier is around 6 MeV in both, so uranium-238 needs a fast neutron. Both have 92 protons.`,
       },
@@ -227,7 +227,7 @@ export default {
       },
       {
         q: t`The $\Lambda$ baryon (uds) decays to a proton and a pion in $2.6\times10^{-10}$ s, some $10^{13}$ times slower than a typical strong decay. Why?`,
-        choices: [t`The $\Lambda$ is lighter than the proton`, t`The decay must change a strange quark into an up quark, which only the weak force can do`, t`The products repel each other electrically`, t`The $\Lambda$ has no electric charge, so it cannot feel any force`],
+        choices: [t`The $\Lambda$ is lighter than the proton`, t`It has to change a strange quark into an up quark`, t`The products repel each other electrically`, t`The $\Lambda$ has no electric charge, so it feels no force`],
         answer: 1,
         why: t`Strangeness goes from $-1$ to 0, which the strong and electromagnetic forces do not allow, and the $\Lambda$ is too light to decay to any other strange hadrons. In fact the proton and $\pi^-$ attract.`,
       },
@@ -274,7 +274,7 @@ export default {
       },
       {
         q: t`The Z boson decays partly into neutrinos, which escape unseen. Its measured total width equals the visible part plus the amount expected for 3 types of neutrino. What does this tell us?`,
-        choices: [t`Neutrinos have no mass`, t`There are exactly three light neutrino types that couple to the Z`, t`There can be no more than three quarks`, t`The Z decays only to neutrinos`],
+        choices: [t`Neutrinos have no mass`, t`No fourth light neutrino couples to the Z`, t`There can be no more than three types of quark`, t`The Z decays only to neutrinos`],
         answer: 1,
         why: t`Each light type adds a fixed amount to the width and so shortens the Z's life. The measurement gives $2.996\pm0.007$ types. A fourth could still exist if it were heavier than half the Z mass or did not feel the weak force.`,
       },
@@ -314,7 +314,7 @@ export default {
       },
       {
         q: t`SNO measured electron neutrinos through one reaction and all flavours together through another. The first gave a third of the predicted solar flux; the second gave all of it. What does this rule out?`,
-        choices: [t`That our model of the Sun's core overestimates the neutrinos produced`, t`That neutrinos change flavour`, t`That neutrinos have mass`, t`That the Sun runs on fusion`],
+        choices: [t`That the Sun makes fewer than predicted`, t`That neutrinos change flavour`, t`That neutrinos have mass`, t`That the Sun runs on fusion`],
         answer: 0,
         why: t`The total agrees with the solar model, so nothing is wrong with the Sun. The missing electron neutrinos arrive as muon and tau neutrinos, which earlier detectors could not see.`,
       },
