@@ -29,7 +29,7 @@ export default {
       },
       {
         q: t`An O star at 35,000 K shows only weak visible hydrogen lines. Why?`,
-        choices: [t`It has already burned its hydrogen`, t`Its hydrogen is all in the ground state`, t`Its light is too blue for hydrogen to absorb`, t`Nearly all its hydrogen is ionized, so few atoms have an electron in $n=2$`],
+        choices: [t`It has already burned its hydrogen`, t`Its hydrogen is all in the ground state`, t`Its light is too blue for hydrogen to absorb`, t`Nearly all its hydrogen is ionized`],
         answer: 3,
         why: t`Its surface is still mostly hydrogen, but a bare proton has no lines. The ground-state answer describes the opposite case, a cool M star.`,
       },
@@ -116,7 +116,7 @@ export default {
       },
       {
         q: t`Why can a star not go on gaining energy by fusing iron nuclei?`,
-        choices: [t`Iron nuclei cannot collide, because they are solid`, t`Iron is among the most tightly bound nuclei, so joining two would absorb energy`, t`There is never any iron in a star`, t`Iron is radioactive and decays before it can fuse`],
+        choices: [t`Iron nuclei cannot collide, because they are solid`, t`Iron nuclei are already bound about as tightly as any`, t`There is never any iron in a star`, t`Iron is radioactive and decays before two nuclei can fuse`],
         answer: 1,
         why: t`Energy comes out only if the products are more tightly bound per nucleon. Past the iron peak the curve turns down, and this is also why splitting very heavy nuclei releases energy.`,
       },
@@ -309,13 +309,13 @@ export default {
       },
       {
         q: t`Why is the Bullet Cluster hard to explain by changing the law of gravity while keeping only ordinary matter?`,
-        choices: [t`Its galaxies rotate too quickly`, t`It is too far away for Newton's law to apply`, t`It contains no gas at all`, t`The lensing is strongest where most of the ordinary matter is not`],
+        choices: [t`Its galaxies rotate too quickly`, t`It is too far away for any known law of gravity to be tested`, t`It contains no gas at all`, t`The lensing peaks away from most of its ordinary matter`],
         answer: 3,
         why: t`Most of the ordinary mass is hot gas, seen in X-rays, in the middle. The lensing peaks sit to either side with the galaxies. A stronger law of gravity would most simply still point at the gas.`,
       },
       {
         q: t`Known neutrinos have mass and do not shine. Why can they not be the main part of dark matter?`,
-        choices: [t`They are too light and fast, so they would have smoothed out the seeds of galaxies`, t`They carry electric charge and would be seen`, t`They decay within seconds`, t`They do not feel gravity`],
+        choices: [t`They moved too fast to clump into galaxies`, t`They carry electric charge and so would be seen`, t`They decay within seconds`, t`They do not feel gravity`],
         answer: 0,
         why: t`Moving near light speed in the early universe, they would stream out of small clumps before galaxies could form. Their mass is also too small to add up to more than about 1% or so of the dark matter.`,
       },
@@ -356,7 +356,7 @@ export default {
       },
       {
         q: t`Distant supernovae of known brightness looked fainter in 1998 than expected for a universe slowed by gravity. What was concluded?`,
-        choices: [t`The supernovae were closer than thought`, t`The expansion has been slowing even faster than expected`, t`Light loses energy by colliding with dark matter`, t`They are further away than expected, because the expansion has been accelerating`],
+        choices: [t`The supernovae were closer than thought`, t`The expansion has been slowing even faster than expected`, t`Light loses energy by colliding with dark matter`, t`The expansion has been speeding up`],
         answer: 3,
         why: t`At a given redshift, fainter means more distant. Reaching a greater distance for the same amount of stretching requires slower expansion in the past than a decelerating model has, hence acceleration. Dust and evolution were tested and could not account for it.`,
       },
@@ -396,7 +396,7 @@ export default {
       },
       {
         q: t`Ionizing hydrogen takes 13.6 eV, corresponding to a temperature of about 160,000 K. Why did neutral atoms form only once the universe had cooled to 3000 K?`,
-        choices: [t`Protons and electrons move too fast to meet above 3000 K`, t`Gravity kept the plasma ionized`, t`There were over a billion photons per atom, so even the rare energetic ones kept ionizing them`, t`No protons existed before that time`],
+        choices: [t`Protons and electrons move too fast to meet at all above 3000 K`, t`Gravity kept the plasma ionized`, t`Photons outnumbered atoms by more than a billion to one`, t`No protons existed before that time`],
         answer: 2,
         why: t`With $1.6\times10^9$ photons per nucleon, the high-energy tail of the blackbody spectrum is enough to undo atoms until the average photon has far less than 13.6 eV. Protons had existed since the first fraction of a second.`,
       },
