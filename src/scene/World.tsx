@@ -8,7 +8,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { GALAXIES, galaxyById } from '../data/curriculum'
 import { useReducedMotion } from '../lib/motion'
 import { href, useRoute, type Route } from '../lib/route'
-import { useStore } from '../lib/store'
+import { useStore, type Quality } from '../lib/store'
 import { useClock } from './clock'
 import { useControls } from './controls'
 import { Galaxy } from './Galaxy'
@@ -20,7 +20,7 @@ import { rig } from './rig'
 import { Ship } from './Ship'
 import { Sky } from './Sky'
 import { Strings } from './Strings'
-import { FOV, viewFor } from './views'
+import { FOV, viewFor, type Home } from './views'
 import { Visit } from './Visit'
 import './world.css'
 
@@ -50,7 +50,7 @@ export default function World() {
 
 /** The last place visited: where the ship is, and where a phone starts looking at the map. */
 function useHome(route: Route) {
-  const [home, setHome] = useState<{ galaxy: string; topic: string | null }>({ galaxy: GALAXIES[0].id, topic: null })
+  const [home, setHome] = useState<Home>({ galaxy: GALAXIES[0].id, topic: null })
   const galaxy = 'galaxy' in route ? route.galaxy : home.galaxy
   const topic = route.level === 'topic' ? route.topic : galaxy === home.galaxy ? home.topic : null
   if (galaxy === home.galaxy && topic === home.topic) return home
@@ -80,9 +80,9 @@ function Scene() {
   const hot = useHotGalaxy()
 
   useClock()
-  useCamera(route, home.galaxy)
+  useCamera(route, home)
   useControls()
-  useWarmPlanets()
+  useWarmPlanets(quality)
   useEffect(() => {
     // Whatever was under the pointer has moved
     setHotGalaxy(null)
@@ -105,7 +105,7 @@ function Scene() {
   )
 }
 
-function useCamera(route: Route, home: string) {
+function useCamera(route: Route, home: Home) {
   const { width, height } = useThree((s) => s.size)
   const still = useReducedMotion()
   const place = useRef('')
@@ -150,17 +150,26 @@ function Lights() {
   )
 }
 
-/** Compiles the planet shader while the map is still showing, so the first flight in is smooth. */
-function useWarmPlanets() {
+/** Compiles the planet shaders while the map is still showing, so the first flight in is smooth. */
+function useWarmPlanets(quality: Quality) {
   const { gl, camera, scene } = useThree()
   useEffect(() => {
-    const material = planetMaterial(planetLooks(['warm-up'], ['#ffffff', '#ffffff'])[0], new THREE.Color())
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(), material)
-    void gl.compileAsync(mesh, camera, scene)
+    const samples = new THREE.Group()
+    const geometry = new THREE.PlaneGeometry()
+    // Seven neighbours are seven kinds
+    for (const look of planetLooks([...'1234567'], ['#ffffff', '#ffffff'])) {
+      samples.add(new THREE.Mesh(geometry, planetMaterial(look, new THREE.Color())))
+    }
+    // Shaders that draw into post-processing are compiled differently from those that draw to the screen
+    const target = quality === 'high' ? new THREE.WebGLRenderTarget(1, 1) : null
+    gl.setRenderTarget(target)
+    void gl.compileAsync(samples, camera, scene)
+    gl.setRenderTarget(null)
     // Kept until the end: three drops a compiled shader when its last material goes
     return () => {
-      mesh.geometry.dispose()
-      material.dispose()
+      target?.dispose()
+      geometry.dispose()
+      for (const mesh of samples.children as THREE.Mesh<THREE.PlaneGeometry, THREE.Material>[]) mesh.material.dispose()
     }
-  }, [gl, camera, scene])
+  }, [gl, camera, scene, quality])
 }

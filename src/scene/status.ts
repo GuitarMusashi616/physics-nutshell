@@ -1,9 +1,7 @@
 import { GALAXIES, topicById } from '../data/curriculum'
-import { findFrontier, findGaps, routeTo, type Marks } from '../lib/knowledge'
+import { insightsFor, type Status } from '../lib/insights'
+import { routeTo, type Marks } from '../lib/knowledge'
 import { useStore } from '../lib/store'
-
-/** `gap` and `ready` are the two kinds of `new` topic worth pointing out. */
-export type Status = 'solid' | 'rusty' | 'gap' | 'ready' | 'new'
 
 export interface MapStatus {
   topic: (id: string) => Status
@@ -13,15 +11,14 @@ export interface MapStatus {
 }
 
 function read(marks: Marks, goal: string | null): MapStatus {
-  const gaps = new Set(findGaps(marks).map((g) => g.id))
-  const ready = new Set(findFrontier(marks))
+  const { status, gaps } = insightsFor(marks)
   const steps = new Map((goal ? routeTo(goal, marks) : []).map((id, i) => [id, i + 1]))
-  const count = (galaxy: string, ids: Iterable<string>) => [...ids].filter((id) => topicById.get(id)!.galaxy === galaxy).length
+  const count = (galaxy: string, ids: string[]) => ids.filter((id) => topicById.get(id)!.galaxy === galaxy).length
   return {
-    topic: (id) => marks[id] ?? (gaps.has(id) ? 'gap' : ready.has(id) ? 'ready' : 'new'),
+    topic: status,
     steps,
     galaxy: new Map(GALAXIES.map((g) => [g.id, {
-      seen: count(g.id, Object.keys(marks)), gaps: count(g.id, gaps), steps: count(g.id, steps.keys()),
+      seen: count(g.id, Object.keys(marks)), gaps: count(g.id, gaps.map((x) => x.id)), steps: count(g.id, [...steps.keys()]),
     }])),
   }
 }

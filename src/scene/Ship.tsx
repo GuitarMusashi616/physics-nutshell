@@ -8,7 +8,7 @@ import { time } from './clock'
 import { color, glow } from './glsl'
 import { Marker } from './labels'
 import { rig } from './rig'
-import { slotOf, stagePosition } from './views'
+import { slotOf, stagePosition, type Home } from './views'
 import { galaxyById } from '../data/curriculum'
 
 /** A toy rocket, nose along +z, about two units long */
@@ -37,7 +37,7 @@ function shipGeometry() {
 }
 
 /** Where the ship waits: beside a galaxy on the map, by a planet inside one. */
-function dock(route: Route, home: { galaxy: string; topic: string | null }, out: THREE.Vector3, beside: THREE.Vector3) {
+function dock(route: Route, home: Home, out: THREE.Vector3, beside: THREE.Vector3) {
   if (route.level === 'topic') {
     beside.set(0.02, 0.47, 0)
     return out.set(...stagePosition(route.topic))
@@ -54,7 +54,7 @@ function dock(route: Route, home: { galaxy: string; topic: string | null }, out:
 }
 
 /** You are here. The ship keeps about the same size on screen at every level. */
-export function Ship({ route, home }: { route: Route; home: { galaxy: string; topic: string | null } }) {
+export function Ship({ route, home }: { route: Route; home: Home }) {
   const group = useRef<THREE.Group>(null)
   const geometry = useMemo(shipGeometry, [])
   const flame = useMemo(() => glow({

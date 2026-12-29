@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { GALAXIES, TOPICS } from '../data/curriculum'
+import { topicPosition } from '../lib/layout'
 import type { Route } from '../lib/route'
 import { flightPath, flightTime } from './flight'
 import { freeArea, stagePosition, TAN, viewFor } from './views'
@@ -33,7 +34,7 @@ describe('viewFor', () => {
   const sizes = [[1440, 900], [1920, 1080], [1024, 768], [761, 700], [390, 844], [844, 390]]
   /** Screen position of a point, for a view without yaw */
   function project(p: readonly number[], route: Route, w: number, h: number) {
-    const v = viewFor(route, w, h, GALAXIES[0].id)
+    const v = viewFor(route, w, h, { galaxy: GALAXIES[0].id, topic: null })
     const [dx, dy, dz] = p.map((c, i) => c - v.target[i])
     const up = dy * Math.cos(v.pitch) - dz * Math.sin(v.pitch)
     const near = dy * Math.sin(v.pitch) + dz * Math.cos(v.pitch)
@@ -54,15 +55,27 @@ describe('viewFor', () => {
     }
   })
 
-  it.each(sizes)('fits every galaxy string on the screen at %dx%d', (w, h) => {
+  it.each(sizes.filter(([w, h]) => w > h))('fits every galaxy string in the free area at %dx%d', (w, h) => {
     for (const g of GALAXIES) {
-      for (const end of [-4.7, 4.7]) {
-        const [x, y] = project([g.position[0] + end, g.position[1], g.position[2]], { level: 'galaxy', galaxy: g.id }, w, h)
-        expect(x).toBeGreaterThan(0)
-        expect(x).toBeLessThan(w)
-        expect(y).toBeGreaterThan(0)
-        expect(y).toBeLessThan(h)
+      const route: Route = { level: 'galaxy', galaxy: g.id }
+      const free = freeArea(route, w, h)
+      for (const t of g.topics) {
+        const [x, y] = project(topicPosition(t.id), route, w, h)
+        expect(x).toBeGreaterThan(free.left)
+        expect(x).toBeLessThan(free.right)
+        expect(y).toBeGreaterThan(free.top)
+        expect(y).toBeLessThan(free.bottom)
       }
+    }
+  })
+
+  it('starts at the first planet on a phone, with planets far enough apart to tap', () => {
+    for (const g of GALAXIES) {
+      const route: Route = { level: 'galaxy', galaxy: g.id }
+      const at = g.topics.map((t) => project(topicPosition(t.id), route, 390, 844))
+      expect(at[0][1]).toBeGreaterThan(freeArea(route, 390, 844).top)
+      expect(at[1][1]).toBeLessThan(freeArea(route, 390, 844).bottom)
+      expect(at[1][1] - at[0][1]).toBeGreaterThan(36)
     }
   })
 })

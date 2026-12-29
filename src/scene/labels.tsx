@@ -5,7 +5,7 @@ import * as THREE from 'three'
 import type { Vec3 } from '../lib/layout'
 import { useRoute } from '../lib/route'
 import { rig } from './rig'
-import type { Status } from './status'
+import type { Status } from '../lib/insights'
 import { damp } from './clock'
 import { clamp } from './flight'
 import { freeArea, TAN } from './views'
@@ -159,6 +159,7 @@ function cost(m: Marker, dx: number, dy: number, count: number, area: ReturnType
   const h = (m.height * (m.props.hot ? HOT : 1)) / 2
   let total = 0
   if (x - w < area.left + 4 || x + w > area.right - 4 || y - h < area.top || y + h > area.bottom - 4) total += 9
+  if (x + w > area.corner[0] && y + h > area.corner[1]) total += 9
   for (let i = 0; i < count; i++) {
     const o = markers[i]
     if (o.shown && Math.abs(x - o.x - o.dx) < w + (o.width * o.grow) / 2 + 5 && Math.abs(y - o.y - o.dy) < h + (o.height * o.grow) / 2 + 2) return Infinity

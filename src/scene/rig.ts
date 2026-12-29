@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import type { Route } from '../lib/route'
 import { clamp, ease, flightPath, flightTime, type FlightPath } from './flight'
-import { TAN, UNIVERSE_BOUNDS, type View } from './views'
+import { TAN, type View } from './views'
 
 interface Pose {
   target: THREE.Vector3
@@ -33,9 +33,9 @@ function read(to: Pose, v: View) {
 
 /** How far drag may turn the camera, and how far zoom may go before it means "enter" or "leave" */
 const LIMITS = {
-  universe: { yaw: 0, pitch: 0, pan: 0, near: 0.5, far: 1.5 },
-  galaxy: { yaw: 0.75, pitch: 0.55, pan: 4, near: 0.5, far: 1.3 },
-  topic: { yaw: 0.6, pitch: 0.4, pan: 0.5, near: 0.6, far: 1.35 },
+  universe: { yaw: 0, pitch: 0, near: 0.5, far: 1.5 },
+  galaxy: { yaw: 0.75, pitch: 0.55, near: 0.5, far: 1.3 },
+  topic: { yaw: 0.6, pitch: 0.4, near: 0.6, far: 1.35 },
 }
 
 /**
@@ -53,6 +53,7 @@ class Rig {
   private up = new THREE.Vector3()
   private turn = new THREE.Quaternion()
   private euler = new THREE.Euler(0, 0, 0, 'YXZ')
+  private bounds: View['bounds'] = [[0, 0], [0, 0]]
   private level: keyof typeof LIMITS = 'universe'
   private started = false
   /** Where the camera is now */
@@ -69,7 +70,7 @@ class Rig {
   /** Start a flight. With `cut`, just be there. */
   fly(view: View, level: Route['level'], cut: boolean) {
     this.level = level === 'galaxy' || level === 'topic' ? level : 'universe'
-    read(this.to, view)
+    this.resize(view)
     Object.assign(this.user, { yaw: 0, pitch: 0, x: 0, y: 0, zoom: 0 })
     if (!this.started) {
       copy(this.now, this.to)
@@ -85,14 +86,22 @@ class Rig {
   }
 
   /** Same place, new screen shape. */
-  resize(view: View) { read(this.to, view) }
+  resize(view: View) {
+    read(this.to, view)
+    this.bounds = view.bounds
+  }
 
   drag(dx: number, dy: number, height: number) {
     const { user, limits } = this
     if (this.level === 'universe') return this.pan(-dx, dy, height)
-    const [c, s] = [Math.cos(this.to.roll), Math.sin(this.to.roll)]
-    user.yaw = clamp(user.yaw - (dx * c - dy * s) * 0.004, -limits.yaw, limits.yaw)
-    user.pitch = clamp(user.pitch + (dy * c + dx * s) * 0.004, -limits.pitch, limits.pitch)
+    if (this.to.roll) {
+      // On a tall screen the string runs down it, so dragging that way moves along the string
+      this.pan(0, dy, height)
+      user.pitch = clamp(user.pitch + dx * 0.004, -limits.pitch, limits.pitch)
+      return
+    }
+    user.yaw = clamp(user.yaw - dx * 0.004, -limits.yaw, limits.yaw)
+    user.pitch = clamp(user.pitch + dy * 0.004, -limits.pitch, limits.pitch)
   }
 
   private pan(px: number, py: number, height: number) {
@@ -115,19 +124,16 @@ class Rig {
     this.up.set(0, 1, 0).applyQuaternion(this.turn)
   }
 
+  /** Views are close to square on, so a pan is a move in x and y, whichever way up the screen is. */
   private holdPan() {
-    const { user, to, limits } = this
+    const { user, to, right, up, bounds } = this
     this.orient(to)
-    if (this.level !== 'universe') {
-      user.x = clamp(user.x, -limits.pan, limits.pan)
-      user.y = clamp(user.y, -limits.pan, limits.pan)
-      return
-    }
-    // The view is square to the map here, so a pan is a move in x and y, whichever way up the screen is
-    const x = clamp(to.target.x + this.right.x * user.x + this.up.x * user.y, ...UNIVERSE_BOUNDS[0]) - to.target.x
-    const y = clamp(to.target.y + this.right.y * user.x + this.up.y * user.y, ...UNIVERSE_BOUNDS[1]) - to.target.y
-    user.x = x * this.right.x + y * this.right.y
-    user.y = x * this.up.x + y * this.up.y
+    const x = to.target.x + right.x * user.x + up.x * user.y
+    const y = to.target.y + right.y * user.x + up.y * user.y
+    const dx = clamp(x, bounds[0][0], bounds[0][1]) - x
+    const dy = clamp(y, bounds[1][0], bounds[1][1]) - y
+    user.x += dx * right.x + dy * right.y
+    user.y += dx * up.x + dy * up.y
   }
 
   update(camera: THREE.PerspectiveCamera, width: number, height: number, dt: number, still: boolean) {

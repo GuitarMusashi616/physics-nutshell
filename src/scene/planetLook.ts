@@ -3,9 +3,10 @@ import { color, NOISE, OUTPUT } from './glsl'
 import { time } from './clock'
 import { random } from './seeded'
 
-/** Order matters: the shader picks its surface by position in this list. */
 const KINDS = ['rocky', 'gas', 'ocean', 'ice', 'lava', 'crystal', 'storm'] as const
-export type PlanetKind = (typeof KINDS)[number]
+type PlanetKind = (typeof KINDS)[number]
+
+const KIND_CODES = Object.fromEntries(KINDS.map((k, i) => [k.toUpperCase(), i]))
 
 /** [low ground, middle, high ground, accent] before the galaxy's own light tints them */
 const PALETTES: Record<PlanetKind, [string, string, string, string]> = {
@@ -68,7 +69,7 @@ export const SUN = new THREE.Vector3(-0.55, 0.62, 0.62).normalize()
 const SUN_GLSL = `normalize(vec3(${SUN.toArray().map((n) => n.toFixed(4)).join(', ')}))`
 
 const FRAGMENT = /* glsl */ `
-uniform float uTime, uKind, uSeed, uSpin, uKnown, uRust, uHot;
+uniform float uTime, uSeed, uSpin, uKnown, uRust, uHot;
 uniform mat3 normalMatrix;
 uniform vec3 uColors[4], uAir;
 varying vec3 vAt, vNormalV, vView;
@@ -91,25 +92,29 @@ float craters(vec3 p) {
 vec3 ramp(float t) {
   return t < 0.5 ? mix(uColors[0], uColors[1], smoothstep(0.0, 0.5, t)) : mix(uColors[1], uColors[2], smoothstep(0.5, 1.0, t));
 }
+#if KIND == ROCKY || KIND == OCEAN || KIND == ICE || KIND == LAVA
+#define GROUND
 /* Height of the ground. What it was made from comes back in part, for the colours. */
 float relief(vec3 s, out vec3 part) {
   part = vec3(0.0);
-  if (uKind < 0.5) {
+  #if KIND == ROCKY
     part.x = craters(s * 2.4) + craters(s * 5.1 + 4.0) * 0.5;
     part.y = fbm(s * 2.1 + fbm(s * 1.3) * 1.2);
     return part.y + part.x * 0.22;
-  }
-  if (uKind < 2.5) return max(fbm(s * 1.7 + fbm(s * 2.6) * 0.7), 0.015);
-  if (uKind < 3.5) {
+  #elif KIND == OCEAN
+    return max(fbm(s * 1.7 + fbm(s * 2.6) * 0.7), 0.015);
+  #elif KIND == ICE
     part.x = pow(1.0 - min(1.0, abs(noise(s * 2.3 + fbm(s * 3.0) * 0.9)) * 5.0), 5.0)
       + 0.6 * pow(1.0 - min(1.0, abs(noise(s * 5.1 + 5.0)) * 5.0), 6.0);
     part.y = fbm(s * 2.2);
     return part.y - part.x * 0.12;
-  }
-  vec3 c = cells(s * 2.2 + fbm(s * 3.0) * 0.6);
-  part = vec3(smoothstep(0.16, 0.0, c.y), fbm(s * 4.0), c.z);
-  return part.y - part.x * 0.3;
+  #else
+    vec3 c = cells(s * 2.2 + fbm(s * 3.0) * 0.6);
+    part = vec3(smoothstep(0.16, 0.0, c.y), fbm(s * 4.0), c.z);
+    return part.y - part.x * 0.3;
+  #endif
 }
+#endif
 void main() {
   float turn = uTime * uSpin + uSeed;
   vec3 p = normalize(vAt);
@@ -117,16 +122,17 @@ void main() {
   vec3 s = p + uSeed;
   vec3 view = normalize(vView), n = normalize(vNormalV);
   vec3 col = uColors[1], heat = vec3(0.0);
-  float height = 0.0, bump = 0.0, shine = 0.0;
-  bool solid = uKind < 0.5 || (uKind > 1.5 && uKind < 4.5);
-  vec3 part;
-  if (solid) height = relief(s, part);
+  float shine = 0.0, bump = 0.0;
+  #ifdef GROUND
+    vec3 part;
+    float height = relief(s, part);
+  #endif
 
-  if (uKind < 0.5) {
+  #if KIND == ROCKY
     col = ramp(clamp(part.y * 1.1 + 0.52 + part.x * 0.13, 0.0, 1.0));
     col = mix(col, uColors[3], smoothstep(0.08, 0.3, fbm(s * 1.4 + 8.0)) * 0.55);
     bump = 0.3;
-  } else if (uKind < 1.5) {
+  #elif KIND == GAS
     float wave = fbm(vec3(s.x * 1.6, p.y * 5.0 + uSeed, s.z * 1.6)) * 0.16 + fbm(s * 6.0) * 0.035;
     float y = p.y + wave;
     float band = 0.5 + 0.32 * sin(y * 11.0 + uSeed) + 0.22 * sin(y * 23.0 + uSeed * 2.0) + noise(vec3(y * 16.0, 1.0, uSeed)) * 0.35;
@@ -134,7 +140,7 @@ void main() {
     float spot = length(q), eye = smoothstep(0.52, 0.3, spot);
     band = mix(band, 0.5 + 0.5 * sin(spot * 26.0 + fbm(s * 4.0) * 4.0), eye * 0.6);
     col = mix(ramp(clamp(band, 0.0, 1.0)), uColors[3], eye * 0.75);
-  } else if (uKind < 2.5) {
+  #elif KIND == OCEAN
     float land = smoothstep(0.015, 0.035, height);
     vec3 sea = mix(uColors[0], uColors[1], smoothstep(-0.1, 0.3, fbm(s * 1.7 + 3.0)));
     vec3 ground = mix(uColors[3], uColors[2], smoothstep(0.03, 0.09, height));
@@ -145,16 +151,16 @@ void main() {
     float cloud = smoothstep(0.06, 0.34, fbm(drift + fbm(drift * 1.7) * 1.3));
     col = mix(col, vec3(1.0), cloud * 0.82);
     shine = (1.0 - land) * (1.0 - cloud); bump = 0.22 * land;
-  } else if (uKind < 3.5) {
+  #elif KIND == ICE
     col = mix(ramp(clamp(part.y + 0.78, 0.0, 1.0)), uColors[3], clamp(part.x, 0.0, 1.0) * 0.8);
     bump = 0.2; shine = 0.5;
-  } else if (uKind < 4.5) {
+  #elif KIND == LAVA
     float pulse = 0.75 + 0.25 * sin(uTime * 0.8 + part.z * 6.3);
     float seam = part.x, pool = smoothstep(0.1, 0.34, fbm(s * 1.5 + 3.0));
     col = mix(uColors[0], uColors[1], clamp(height + 0.6, 0.0, 1.0));
     heat = mix(uColors[2], uColors[3], pow(max(seam, pool * 0.8), 3.0)) * max(seam, pool) * pulse * 1.5;
     bump = 0.35;
-  } else if (uKind < 5.5) {
+  #elif KIND == CRYSTAL
     // Flat faces, each its own shade
     n = normalize(cross(dFdx(vView), dFdy(vView)));
     n *= sign(dot(n, view));
@@ -163,21 +169,23 @@ void main() {
     col = mix(ramp(face), uColors[3], smoothstep(0.0, 0.4, inner) * 0.5);
     heat = mix(uColors[1], uColors[3], face) * (0.12 + 0.35 * smoothstep(0.05, 0.4, inner));
     shine = 1.6;
-  } else {
+  #else
     vec3 w = vec3(fbm(s * 1.5 + uTime * 0.01), fbm(s * 1.5 + 5.2), fbm(s * 1.5 + 9.1));
     float swirl = fbm(s * 1.9 + w * 3.4);
     col = mix(ramp(clamp(swirl * 1.3 + 0.5, 0.0, 1.0)), uColors[3], smoothstep(0.1, 0.5, w.y + swirl * 0.4) * 0.8);
-  }
+  #endif
 
-  // Tilt the surface by the slope of the ground. From afar that is finer than a pixel and would only sparkle.
-  bump *= 1.0 - smoothstep(0.012, 0.03, length(fwidth(vAt)));
-  if (bump > 0.001) {
-    vec3 east = normalize(cross(vec3(0.0, 1.0, 0.001), p)), north = cross(p, east), unused;
-    const float STEP = 0.012;
-    vec3 slope = (east * (relief(s + east * STEP, unused) - height) + north * (relief(s + north * STEP, unused) - height)) / STEP;
-    slope.xz = slope.xz * mat2(cos(turn), sin(turn), -sin(turn), cos(turn));
-    n = normalize(n - normalize(normalMatrix * slope + 1e-6) * min(length(slope) * bump, 1.2));
-  }
+  #ifdef GROUND
+    // Tilt the surface by the slope of the ground. From afar that is finer than a pixel and would only sparkle.
+    bump *= 1.0 - smoothstep(0.012, 0.03, length(fwidth(vAt)));
+    if (bump > 0.001) {
+      vec3 east = normalize(cross(vec3(0.0, 1.0, 0.001), p)), north = cross(p, east), unused;
+      const float STEP = 0.012;
+      vec3 slope = (east * (relief(s + east * STEP, unused) - height) + north * (relief(s + north * STEP, unused) - height)) / STEP;
+      slope.xz = slope.xz * mat2(cos(turn), sin(turn), -sin(turn), cos(turn));
+      n = normalize(n - normalize(normalMatrix * slope + 1e-6) * min(length(slope) * bump, 1.2));
+    }
+  #endif
 
   vec3 sun = ${SUN_GLSL};
   float facing = max(dot(normalize(vNormalV), view), 0.0), rim = pow(1.0 - facing, 3.0);
@@ -207,12 +215,12 @@ void main() {
   ${OUTPUT}
 }`
 
-/** One shader draws every kind, so it is compiled once and flying into a galaxy does not stutter. */
+/** Each kind is a small shader of its own. One that could draw them all took seconds to compile. */
 export function planetMaterial(look: Pick<PlanetLook, 'kind' | 'colors' | 'seed' | 'spin'>, air: THREE.Color) {
   return new THREE.ShaderMaterial({
-    defines: { OCTAVES: 5 },
+    defines: { OCTAVES: 5, KIND: look.kind.toUpperCase(), ...KIND_CODES },
     uniforms: {
-      uTime: time, uKind: { value: KINDS.indexOf(look.kind) }, uSeed: { value: look.seed }, uSpin: { value: look.spin },
+      uTime: time, uSeed: { value: look.seed }, uSpin: { value: look.spin },
       uColors: { value: look.colors }, uAir: { value: air }, uKnown: { value: 0 }, uRust: { value: 0 }, uHot: { value: 0 },
     },
     vertexShader: VERTEX, fragmentShader: FRAGMENT, transparent: true,

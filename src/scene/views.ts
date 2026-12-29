@@ -38,11 +38,6 @@ export function stagePosition(topic: string): Vec3 {
   return [at[0] + out[0], at[1] + out[1], at[2] + out[2]]
 }
 
-/** What the interface covers, in pixels */
-const TOPBAR = 48
-const PANEL = 436
-const NARROW = 760
-
 export interface View {
   target: Vec3
   distance: number
@@ -52,54 +47,92 @@ export interface View {
   roll: number
   /** Where the target sits relative to the middle of the screen, in pixels, right and down */
   shift: [number, number]
+  /** How far the target can be dragged: lowest and highest x, then y */
+  bounds: [[number, number], [number, number]]
 }
 
-/** The part of the screen the interface leaves free, in pixels from the top left. */
+export interface Home { galaxy: string; topic: string | null }
+
+const NARROW = 760
+/** Below this width for its height, a screen shows strings running down it */
+const TALL = 0.8
+
+/** The part of the screen the interface leaves free, in pixels. Follows the panels in styles.css. */
 export function freeArea(route: Route, width: number, height: number) {
-  const panel = route.level === 'topic'
-  return {
-    left: 0, top: TOPBAR,
-    right: panel && width > NARROW ? width - PANEL : width,
-    bottom: panel && width <= NARROW ? height / 2 : height,
+  const narrow = width <= NARROW
+  const area = { left: 0, top: narrow ? 68 : 72, right: width, bottom: height, /** Top left of a panel in the bottom right corner */ corner: [width, height] }
+  if (route.level === 'topic') {
+    if (narrow) area.bottom = height / 2
+    else area.right = width - 436
+  } else if (route.level === 'galaxy') {
+    area.bottom = narrow ? height * 0.6 - 8 : height - Math.max(170, height * 0.26) - 16
+  } else if (narrow) {
+    area.bottom = height - 236
+  } else {
+    area.corner = [width - 324, height - 226]
+    if (width / height < TALL) area.bottom = area.corner[1]
   }
+  return area
 }
+
+const middle = (lo: number, hi: number) => (lo + hi) / 2
 
 /** Frames a place so that it fills the free part of the screen, whatever its shape. */
-export function viewFor(route: Route, width: number, height: number, home: string): View {
+export function viewFor(route: Route, width: number, height: number, home: Home): View {
   const free = freeArea(route, width, height)
   const w = free.right - free.left
   const h = free.bottom - free.top
-  const shift: [number, number] = [(free.left + free.right - width) / 2, (free.top + free.bottom - height) / 2]
+  const shift: View['shift'] = [middle(free.left, free.right) - width / 2, middle(free.top, free.bottom) - height / 2]
   /** Camera distance at which a box of this many world units just fits */
   const fit = (boxW: number, boxH: number) => height / (2 * TAN * Math.min(w / boxW, h / boxH))
-  const tall = w / h < 0.8
+  /** Keeps a view that shows `room` either side of its middle from looking past the ends */
+  const hold = (v: number, [lo, hi]: [number, number], room: number) => (hi - lo < 2 * room ? middle(lo, hi) : clamp(v, lo + room, hi - room))
+  const tall = width / height < TALL
 
   if (route.level === 'topic') {
     const [x, y, z] = stagePosition(route.topic)
-    return { target: [x + 0.17, y - 0.05, z], distance: fit(2.5, 1.95), yaw: 0, pitch: 0.1, roll: 0, shift }
+    const target: Vec3 = [x + 0.17, y - 0.05, z]
+    return { target, distance: fit(2.5, 1.95), yaw: 0, pitch: 0.1, roll: 0, shift, bounds: around(target, 0.5, 0.5) }
   }
   if (route.level === 'galaxy') {
-    const [x, y, z] = galaxyById.get(route.galaxy)!.position
-    return tall
-      ? { target: [x, y, z], distance: fit(3.4, 11.6), yaw: 0, pitch: 0, roll: Math.PI / 2, shift }
-      : { target: [x, y - 0.1, z], distance: fit(12.4, 5), yaw: 0, pitch: 0.12, roll: 0, shift }
+    const { position, topics } = galaxyById.get(route.galaxy)!
+    const [x, y, z] = position
+    const bounds = around(position, 5.8, 1.5)
+    if (!tall) return { target: [x, y - 0.1, z], distance: fit(12.4, 4.7), yaw: 0, pitch: 0.12, roll: 0, shift, bounds }
+    // Leave room for a name beside each planet. If that is too long for the screen, drag along the string.
+    const length = Math.min(11.6, (h / 46) * (9.4 / (topics.length - 1)))
+    const at = home.topic && home.galaxy === route.galaxy ? topicPosition(home.topic)[0] : x - 5
+    return { target: [hold(at, bounds[0], length / 2), y, z], distance: fit(3.4, length), yaw: 0, pitch: 0, roll: Math.PI / 2, shift, bounds }
   }
-  if (!tall) return { target: UNIVERSE_CENTER, distance: fit(176, 90), yaw: 0, pitch: 0.05, roll: 0, shift }
+  if (!tall) {
+    // Fill the screen. If the corner panel then hides a galaxy, shrink towards the top left until it does not.
+    const full = Math.min(w / 176, h / 90)
+    const clear = (size: number) => GALAXIES.every(({ position: [x, y] }) =>
+      free.left + (x - UNIVERSE_CENTER[0] + 88) * full * size + 60 < free.corner[0]
+      || free.top + (UNIVERSE_CENTER[1] - y + 45) * full * size + 70 < free.corner[1])
+    const size = [1, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7].find(clear) ?? 1
+    if (size < 1) {
+      shift[0] -= (w - 176 * full * size) / 2
+      shift[1] -= (h - 90 * full * size) / 2
+    }
+    return { target: UNIVERSE_CENTER, distance: fit(176, 90) / size, yaw: 0, pitch: 0.05, roll: 0, shift, bounds: UNIVERSE_BOUNDS }
+  }
   // A phone shows part of the string, starting from where you are. Drag to see the rest.
-  // A tablet has room for more of it.
-  const distance = Math.min(fit((66 * w) / 390, 1), fit(90, 176))
-  const boxW = (2 * TAN * distance * w) / height
-  const half = (h * boxW) / w / 2
-  const [x, y] = galaxyById.get(home)!.position
-  const hold = (v: number, axis: 0 | 1, room: number) => {
-    const [lo, hi] = UNIVERSE_BOUNDS[axis]
-    return hi - lo < 2 * room ? (lo + hi) / 2 : clamp(v, lo + room, hi - room)
+  // A tablet has room for all of it.
+  const all = fit(90, 176)
+  const part = fit((66 * w) / 390, 1)
+  const distance = all < part * 1.4 ? all : part
+  const unit = (2 * TAN * distance) / height
+  const [x, y] = galaxyById.get(home.galaxy)!.position
+  return {
+    target: [hold(x, UNIVERSE_BOUNDS[0], (h * unit) / 2), hold(y, UNIVERSE_BOUNDS[1], (w * unit) / 2), 0],
+    distance, yaw: 0, pitch: 0, roll: Math.PI / 2, shift, bounds: UNIVERSE_BOUNDS,
   }
-  return { target: [hold(x, 0, half), hold(y, 1, boxW / 2), 0], distance, yaw: 0, pitch: 0, roll: Math.PI / 2, shift }
 }
 
-const bounds = (axis: 0 | 1): [number, number] => {
+const around = ([x, y]: Vec3, dx: number, dy: number): View['bounds'] => [[x - dx, x + dx], [y - dy, y + dy]]
+
+const UNIVERSE_BOUNDS = [0, 1].map((axis) => {
   const v = GALAXIES.map((g) => g.position[axis])
   return [Math.min(...v) - GALAXY_RADIUS * 1.6, Math.max(...v) + GALAXY_RADIUS * 1.6]
-}
-export const UNIVERSE_BOUNDS = [bounds(0), bounds(1)] as const
+}) as View['bounds']
