@@ -154,7 +154,7 @@ export default {
       },
       {
         q: t`Two telescopes combine starlight, and you increase their separation until the fringes vanish. For star X that takes 3 m, for star Y 30 m, at the same wavelength. What do you conclude?`,
-        choices: [t`Y is brighter than X`, t`Y has a smaller angular diameter than X`, t`Y is ten times closer than X`, t`Y is hotter than X`],
+        choices: [t`Y is brighter than X`, t`Y looks smaller in angle than X`, t`Y is ten times closer to us than X`, t`Y is hotter than X`],
         answer: 1,
         why: t`Fringes vanish at a separation of about $\lambda/\theta$, so ten times the separation means a tenth of the angular size. That might be a smaller star or a more distant one; the fringes alone cannot say which.`,
       },
@@ -187,7 +187,7 @@ export default {
       },
       {
         q: t`Hubble has a 2.4 m mirror and observes at 0.5 $\mu$m. The Webb telescope has a 6.5 m mirror and observes at 2 $\mu$m. Which gives the finer diffraction limit?`,
-        choices: [t`Webb, because its mirror is larger`, t`Webb, because infrared passes through dust`, t`Hubble, because its wavelength advantage outweighs its smaller mirror`, t`They are the same, since both are in space`],
+        choices: [t`Webb, because its mirror is much larger`, t`Webb, because infrared passes through dust`, t`Hubble, because its wavelength is shorter`, t`They are the same, since both are in space`],
         answer: 2,
         why: t`Compare $\lambda/D$: $0.5/2.4=0.21$ against $2/6.5=0.31$. Webb's strength is seeing faint, redshifted and dusty objects, and it matches or beats Hubble only when wavelengths are comparable.`,
       },
