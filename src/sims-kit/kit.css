@@ -1,0 +1,19 @@
+.sim { display: grid; grid-template-columns: minmax(0, 1fr) 280px; height: 100%; min-height: 0; }
+.sim-stage { position: relative; min-height: 0; background: #070918; }
+.sim-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sim-controls { display: flex; flex-direction: column; gap: 16px; padding: 20px; overflow-y: auto; border-left: 1px solid var(--line); }
+.sim-slider { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; font-size: 14px; }
+.sim-slider output { color: var(--accent); font-variant-numeric: tabular-nums; }
+.sim-slider input { grid-column: 1 / -1; width: 100%; min-height: 24px; accent-color: var(--accent); }
+.sim-choice { display: grid; gap: 6px; font-size: 14px; }
+.sim-choice > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.sim-choice button, .sim-button { min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+.sim-choice button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #04121c; }
+.sim-choice button:hover, .sim-button:hover { border-color: var(--accent); }
+.sim-readout { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.sim-readout b { font-variant-numeric: tabular-nums; }
+.sim-note { margin: 0; color: var(--dim); font-size: 13px; line-height: 1.5; }
+@media (max-width: 760px) {
+  .sim { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 45%); }
+  .sim-controls { border-left: 0; border-top: 1px solid var(--line); padding: 16px; }
+}
