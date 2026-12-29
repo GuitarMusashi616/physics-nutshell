@@ -75,7 +75,7 @@ export function text(ctx: Ctx, s: string, x: number, y: number, o: { color?: str
   ctx.fillText(s, x, y)
 }
 
-export function line(ctx: Ctx, points: readonly Pt[], color: string, width = 2, dash: number[] = []) {
+export function line(ctx: Ctx, points: readonly Pt[], color: string | CanvasGradient, width = 2, dash: number[] = []) {
   if (points.length < 2) return
   ctx.beginPath()
   points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)))
