@@ -62,11 +62,13 @@ function Tank({ picker }: { picker: ReactNode }) {
     const { canvas, pixels, waves } = prepare(Math.ceil(tank.w / CELL), Math.ceil(tank.h / CELL), cm, sources)
     const wt = (2 * Math.PI * SPEED * t) / wavelength
     const [c, s] = [Math.cos(wt), Math.sin(wt)]
-    const front = SPEED * t
+    // The average is of the settled pattern, so it ignores where the first ripple has got to
+    const front = show === 'water' ? SPEED * t : Infinity
+    const arrived = (r: number) => (front === Infinity ? 1 : clamp((front - r) * 2, 0, 1))
     const out = pixels.data
     for (let n = 0, o = 0; n < waves.length; n += 6, o += 4) {
-      const one = waves[n] < front ? 1 : 0
-      const two = waves[n + 3] < front ? 1 : 0
+      const one = arrived(waves[n])
+      const two = arrived(waves[n + 3])
       const re = one * waves[n + 1] + two * waves[n + 4]
       const im = one * waves[n + 2] + two * waves[n + 5]
       if (show === 'water') {

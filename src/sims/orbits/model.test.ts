@@ -1,11 +1,23 @@
 import { expect, it } from 'vitest'
 import { rk4 } from '../projectile/rk4'
-import { atAnomaly, circlePeriod, circularSpeed, EARTH, elements, escapeSpeed, hohmann, MU, propagate, sweptArea, trace, type State } from './model'
+import { atAnomaly, circlePeriod, circularSpeed, EARTH, elements, escapeSpeed, hohmann, MU, propagate, trace, type State } from './model'
 
 const r0 = 10000
 const launch = (factor: number, tilt = 0): State => {
   const v = circularSpeed(r0) * factor
   return { r: [r0, 0], v: [v * Math.sin(tilt), v * Math.cos(tilt)] }
+}
+
+/** Area in km² of the wedge swept between two times. */
+function sweptArea(s: State, t0: number, t1: number, n = 200) {
+  let area = 0
+  let a = propagate(s, t0).r
+  for (let i = 1; i <= n; i++) {
+    const b = propagate(s, t0 + ((t1 - t0) * i) / n).r
+    area += (a[0] * b[1] - a[1] * b[0]) / 2
+    a = b
+  }
+  return Math.abs(area)
 }
 
 it('names every conic by its launch speed', () => {

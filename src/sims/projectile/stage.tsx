@@ -124,7 +124,7 @@ export function disc(ctx: Ctx, x: number, y: number, r: number, fill: string | C
 }
 
 /** Darken #rrggbb by a factor. */
-export const mix = (hex: string, f: number) =>
+const mix = (hex: string, f: number) =>
   `rgb(${[1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * f)).join(',')})`
 
 /** A ring that says "drag me". */

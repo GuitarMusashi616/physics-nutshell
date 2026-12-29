@@ -26,7 +26,6 @@ export default function DoubleSlit() {
 
   const newHits = () => ({ setup, x: [] as number[], y: [] as number[], bins: new Array<number>(BINS).fill(0), owed: 0, drawn: 0, canvas: document.createElement('canvas') })
   const hits = useRef<ReturnType<typeof newHits>>(null!)
-  hits.current ??= newHits()
   const waves = useRef({ t: 0, canvas: document.createElement('canvas') })
 
   const land = (n: number) => {
@@ -37,6 +36,12 @@ export default function DoubleSlit() {
       s.y.push(Math.random())
       s.bins[Math.min(BINS - 1, Math.floor(((x + HALF) / (2 * HALF)) * BINS))]++
     }
+  }
+
+  if (!hits.current) {
+    hits.current = newHits()
+    // Something to look at when reduced motion starts the sim paused
+    if (!playing) land(600)
   }
 
   const draw = (ctx: Ctx, w: number, h: number, dt: number) => {
@@ -179,7 +184,7 @@ export default function DoubleSlit() {
         {light === 'photons' && <Slider label="Photons per second" min={0} max={3.5} step={0.1} value={rate} onChange={setRate} format={(v) => Number((10 ** v).toPrecision(2)).toLocaleString('en')} />}
         <div>
           <Readout label="Fringe spacing" value={slits === 'both' ? `${fringeSpacing(setup).toFixed(2)} mm` : 'no fringes'} />
-          <Readout label="Central band ends at" value={`±${envelopeEdge(setup).toFixed(1)} mm`} />
+          <Readout label="Central band edge" value={`±${envelopeEdge(setup).toFixed(1)} mm`} />
           {light === 'photons' && <Readout label="Photons landed" value={count.toLocaleString('en')} />}
         </div>
       </>}

@@ -1,5 +1,5 @@
 import { OrbitControls } from '@react-three/drei'
-import { Canvas, useFrame } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js'
@@ -155,6 +155,12 @@ function Trail({ run, which, color }: { run: React.RefObject<Run>; which: 'trail
 
 function Rig({ view, turning }: { view: View; turning: boolean }) {
   const controls = useRef<React.ComponentRef<typeof OrbitControls>>(null)
+  const { camera, size } = useThree()
+  // Step back on tall, narrow stages so both wings fit
+  useEffect(() => {
+    camera.zoom = Math.min(1, size.width / size.height / 1.45)
+    camera.updateProjectionMatrix()
+  }, [camera, size])
   useEffect(() => {
     controls.current?.object.position.set(...VIEWS[view])
     controls.current?.update()

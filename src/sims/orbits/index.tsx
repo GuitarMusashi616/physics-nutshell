@@ -225,7 +225,9 @@ function Hohmann({ setMode }: ModeProps) {
       const len = Math.sign(dv) * (12 + Math.abs(dv) * 16)
       arrow(ctx, x, y, x, y + dir * len, SIM.orange, 4)
       const label = `${name}: ${dv > 0 ? '+' : '−'}${Math.abs(dv).toFixed(2)} km/s`
-      text(ctx, label, Math.min(x + 14, w - 150), y - dir * 18, { color: SIM.orange, bold: true })
+      // Outside a small orbit, so the label never covers Earth
+      const left = !up && r2 < r1
+      text(ctx, label, left ? Math.max(x - 14, 150) : Math.min(x + 14, w - 150), y - dir * 18, { color: SIM.orange, bold: true, align: left ? 'right' : 'left' })
     }
     burn([r1, 0], plan.dv1, 'Burn 1', before, true)
     burn([-r2, 0], plan.dv2, 'Burn 2', before + plan.time, false)

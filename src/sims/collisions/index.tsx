@@ -43,6 +43,10 @@ export default function Collisions() {
     const px = (x: number, when = t) => w / 2 + (x - shift * when) * metre
     const py = (y: number) => field.h / 2 - y * metre
 
+    ctx.save()
+    ctx.beginPath()
+    ctx.rect(0, 0, w, field.h)
+    ctx.clip()
     // The table. Its grid slides past when you ride with the centre of mass.
     for (let x = Math.floor(-w / 2 / metre + shift * t); x <= Math.ceil(w / 2 / metre + shift * t); x++) line(ctx, [[px(x), 0], [px(x), field.h]], SIM.grid, 1)
     for (let y = -3; y <= 3; y++) line(ctx, [[0, py(y)], [w, py(y)]], SIM.grid, 1)
@@ -86,6 +90,8 @@ export default function Collisions() {
     text(ctx, t < 0 ? 'Before' : 'After', 16, 22, { bold: true, size: 14 })
     text(ctx, frame === 'table' ? '+ marks the centre of mass, which never changes speed' : 'Riding with the centre of mass', 16, 42, { size: 12, color: DIM })
     if (!c.hits) text(ctx, 'They never meet: the left puck must be faster', w / 2, field.h - 24, { align: 'center', color: SIM.yellow })
+
+    ctx.restore()
 
     const gap = narrow ? 8 : 12
     const bw = (w - gap * 3) / 2

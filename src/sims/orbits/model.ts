@@ -98,18 +98,6 @@ export function trace(s: State, limit: number): Path {
   return { points, crashes: false, duration }
 }
 
-/** Area in km² of the wedge swept between two times. */
-export function sweptArea(s: State, t0: number, t1: number, n = 200) {
-  let area = 0
-  let a = propagate(s, t0).r
-  for (let i = 1; i <= n; i++) {
-    const b = propagate(s, t0 + ((t1 - t0) * i) / n).r
-    area += (a[0] * b[1] - a[1] * b[0]) / 2
-    a = b
-  }
-  return Math.abs(area)
-}
-
 export interface Transfer { dv1: number; dv2: number; time: number }
 
 /** Two-burn Hohmann transfer between circular orbits. Negative burns slow the ship. */
