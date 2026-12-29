@@ -45,6 +45,3 @@ export function equilibrium([a, b, c]: Mix, cond: Conditions): Mix {
   const x = (2 * (K * a * b - c)) / (p + Math.sqrt(p * p - 4 * K * (K * a * b - c)))
   return [a - x, b - x, c + x]
 }
-
-/** Fraction of collisions with energy above Ea along the line of centres */
-export const activeFraction = ({ T, Ea }: Conditions) => Math.exp(-Ea / (R * T))

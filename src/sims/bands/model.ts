@@ -4,8 +4,6 @@
  */
 const H2M = 0.0380998212 // hbar^2 / 2m for an electron, eV nm^2
 export const WELL = 0.35
-/** k_B x 300 K, in eV */
-export const ROOM = 0.02585
 
 export interface Chain { depth: number; gap: number }
 export const spacing = (c: Chain) => WELL + c.gap
@@ -75,18 +73,6 @@ export function bands(c: Chain, count: number): Band[] {
 
 /** Allowed values of ka in a ring of N atoms, from -pi up to pi */
 export const ringPhases = (N: number) => Array.from({ length: N }, (_, j) => (2 * Math.PI * (j - Math.floor((N - 1) / 2))) / N)
-
-/** Level energies of one well on its own */
-export function atomLevels(depth: number): number[] {
-  // sqrt(depth - E) = sqrt(E) tan(q w / 2) for even states, and -sqrt(E) cot(q w / 2) for odd ones
-  const f = (E: number) => Math.sqrt(E / H2M) * WELL - 2 * Math.acos(Math.sqrt(E / depth))
-  const out: number[] = []
-  for (let n = 0; ; n++) {
-    const g = (E: number) => f(E) - n * Math.PI
-    if (g(depth) < 0) return out
-    out.push(bisect(g, 1e-9, depth))
-  }
-}
 
 export type Kind = 'metal' | 'semiconductor' | 'insulator'
 export interface Filling {

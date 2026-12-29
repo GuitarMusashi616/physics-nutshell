@@ -1,7 +1,21 @@
 import { expect, it } from 'vitest'
-import { atomLevels, bands, blochCos, fill, ringPhases, spacing, WELL } from './model'
+import { bands, blochCos, fill, ringPhases, spacing, WELL } from './model'
 
 const H2M = 0.0380998212
+
+/** Level energies of one well on its own */
+function atomLevels(depth: number): number[] {
+  // sqrt(depth - E) = sqrt(E) tan(q w / 2) for even states, and -sqrt(E) cot(q w / 2) for odd ones
+  const f = (E: number) => Math.sqrt(E / H2M) * WELL - 2 * Math.acos(Math.sqrt(E / depth))
+  const out: number[] = []
+  for (let n = 0; ; n++) {
+    const g = (E: number) => f(E) - n * Math.PI
+    if (g(depth) < 0) return out
+    let [lo, hi] = [1e-9, depth]
+    for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (g(mid) < 0) lo = mid; else hi = mid }
+    out.push(lo)
+  }
+}
 
 it('becomes a free electron when the walls vanish', () => {
   const c = { depth: 1e-9, gap: 0.2 }

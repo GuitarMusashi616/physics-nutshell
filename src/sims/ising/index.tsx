@@ -16,11 +16,17 @@ export default function Ising() {
   const [T, setT] = useState(2.27)
   const [field, setField] = useState(0)
   const [sweeping, setSweeping] = useState(false)
-  const lattice = useRef(createLattice(W, H, 'random'))
+  const [first] = useState(() => {
+    // Settle a little, so the opening picture already has patches
+    const l = createLattice(W, H, 'random')
+    for (let i = 0; i < 120; i++) sweep(l, T, 0)
+    return l
+  })
+  const lattice = useRef(first)
   /** Spins blurred over a few frames, so hot regions shimmer instead of flickering */
-  const soft = useRef(Float32Array.from(lattice.current.spin))
-  const average = useRef(measure(lattice.current, 0))
-  const [shown, setShown] = useState(average.current)
+  const [soft] = useState(() => Float32Array.from(first.spin))
+  const [shown, setShown] = useState(() => measure(first, 0))
+  const average = useRef(shown)
   const points = useRef<{ T: number; m: number; e: number }[]>([])
   const clock = useRef(0)
   const box = useRef<Box | null>(null)
@@ -64,8 +70,8 @@ export default function Ising() {
     const { spin } = lattice.current
     const px = image.data.data
     for (let i = 0; i < spin.length; i++) {
-      soft.current[i] += (spin[i] - soft.current[i]) * 0.3
-      const t = (soft.current[i] + 1) / 2
+      soft[i] += (spin[i] - soft[i]) * 0.3
+      const t = (soft[i] + 1) / 2
       for (let c = 0; c < 3; c++) px[4 * i + c] = DOWN[c] + (UP[c] - DOWN[c]) * t
       px[4 * i + 3] = 255
     }
