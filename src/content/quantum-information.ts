@@ -44,7 +44,7 @@ export default {
 
   'gates-circuits': {
     hook: t`A quantum program is nothing more than a short list of rotations, plus one gate that lets two qubits affect each other.`,
-    summary: t`A quantum gate is a unitary operation: it preserves total probability and can always be undone. On one qubit it is a rotation of the Bloch sphere. To do anything classical physics could not easily imitate, you also need a gate that acts on two qubits together, such as the controlled-NOT. Those two kinds suffice to build any quantum computation. A circuit diagram is read left to right in time, with one line for each qubit and measurements at the end.`,
+    summary: t`A quantum gate is a unitary operation: it preserves total probability and can always be undone. On one qubit it is a rotation of the Bloch sphere; to do anything classical physics could not easily imitate, you also need a gate that acts on two qubits together, such as the controlled-NOT. Those two kinds suffice to build any quantum computation. A circuit diagram is read left to right in time, with one line for each qubit and measurements at the end.`,
     concepts: [
       { title: 'Pauli and Hadamard gates', body: t`X swaps $|0\rangle$ and $|1\rangle$. Z flips the sign of $|1\rangle$. H turns the poles into points on the equator and back, creating superposition or turning a phase difference into a visible one.` },
       { title: 'Controlled-NOT', body: t`CNOT flips the target if the control is 1. With the control in a superposition, the two qubits end up entangled: H followed by CNOT turns $|00\rangle$ into $(|00\rangle+|11\rangle)/\sqrt2$.` },
@@ -74,7 +74,7 @@ export default {
       },
       {
         q: t`Put the control in $|+\rangle$ and the target in $|-\rangle$, then apply CNOT. What is the result?`,
-        choices: [t`Nothing changes`, t`The target becomes $|+\rangle$`, t`The two become entangled`, t`The control becomes $|-\rangle$ and the target stays the same`],
+        choices: [t`Nothing changes`, t`The target becomes $|+\rangle$`, t`The two qubits become entangled`, t`The control becomes $|-\rangle$`],
         answer: 3,
         why: t`Flipping $|-\rangle$ multiplies it by $-1$. That sign attaches to the part of the state with control 1, turning $|0\rangle+|1\rangle$ into $|0\rangle-|1\rangle$. This "phase kickback" is the working part of most quantum algorithms.`,
       },
@@ -84,7 +84,7 @@ export default {
 
   teleportation: {
     hook: t`You can move a qubit's state across a continent without the qubit, or any trace of what state it was in, travelling between the two places.`,
-    summary: t`Once two people share an entangled pair, it becomes something they can spend. Alice can transfer an unknown qubit state to Bob by making a joint measurement on her two qubits and telling him the result, two ordinary bits. He applies one of four simple gates and has the state. Alice's original is gone, and the entangled pair is used up. Because the bits must travel normally, nothing outruns light.`,
+    summary: t`Once two people share an entangled pair, it becomes something they can spend. Alice can transfer an unknown qubit state to Bob by making a joint measurement on her two qubits and telling him the result, two ordinary bits. He applies one of four simple gates and has the state, while Alice's original is gone and the entangled pair is used up. Because the bits must travel normally, nothing outruns light.`,
     concepts: [
       { title: 'Bell pairs', body: t`$(|00\rangle+|11\rangle)/\sqrt2$ is one unit of entanglement, an "ebit". Four such states form a basis for two qubits, and a measurement in that basis asks how the qubits are related, not what each one is.` },
       { title: 'The protocol', body: t`Alice's Bell measurement has four equally likely results. Each leaves Bob's qubit in Alice's original state up to a known X, Z, both or neither. Her two bits tell him which to undo.` },
@@ -102,7 +102,7 @@ export default {
     quiz: [
       {
         q: t`Alice has made her Bell measurement but her message has not reached Bob. What does he find if he measures his qubit, over many repetitions?`,
-        choices: [t`Alice's state, most of the time`, t`Alice's state, but upside down`, t`0 and 1 equally often, in whatever basis he uses`, t`Always 0, until the message arrives`],
+        choices: [t`Alice's state, most of the time`, t`Alice's state, but upside down`, t`0 and 1 equally often, in any basis`, t`Always 0, until the message arrives`],
         answer: 2,
         why: t`Averaged over the four equally likely corrections, his qubit is completely mixed. If it were otherwise, Alice could signal faster than light.`,
       },
@@ -114,7 +114,7 @@ export default {
       },
       {
         q: t`After a successful teleportation, what is left at Alice's end of the state she sent?`,
-        choices: [t`An exact copy of it`, t`A copy with small errors`, t`Its complex conjugate`, t`Nothing: her qubits are in a Bell state that carries no information about it`],
+        choices: [t`An exact copy of it`, t`A copy with small random errors`, t`Its complex conjugate`, t`Nothing that depends on what it was`],
         answer: 3,
         why: t`All four results are equally likely whatever the state was, so she learns nothing about it. If a copy did remain, the protocol would violate no-cloning.`,
       },
@@ -164,7 +164,7 @@ export default {
 
   algorithms: {
     hook: t`A large enough quantum computer could break the encryption that protects much of today's internet traffic, which is why the codes are already being replaced.`,
-    summary: t`Quantum algorithms do not simply run faster. For certain problems they use interference to make wrong answers cancel and right ones build up. Shor's algorithm finds the period of a function and so factors large numbers exponentially faster than any classical method we know. Grover's searches an unsorted list in about the square root of the usual number of steps. For many everyday tasks no useful speed-up is known, and simulating quantum matter may turn out to be the most valuable application.`,
+    summary: t`Quantum algorithms do not simply run faster; for certain problems they use interference to make wrong answers cancel and right ones build up. Shor's algorithm finds the period of a function and so factors large numbers exponentially faster than any classical method we know. Grover's searches an unsorted list in about the square root of the usual number of steps. For many everyday tasks no useful speed-up is known, and simulating quantum matter may turn out to be the most valuable application.`,
     concepts: [
       { title: 'Parallel, then interfere', body: t`One application of a gate circuit to a superposition evaluates a function on every input. Reading out gives only one random result, so the algorithm must first arrange for the amplitudes to interfere usefully.` },
       { title: 'Quantum Fourier transform', body: t`Applied to the amplitudes, it turns a repeating pattern into sharp peaks at the frequencies of the repetition. It takes about $n^2$ gates on $n$ qubits, but you can only sample the result, not read it all.` },
@@ -194,7 +194,7 @@ export default {
       },
       {
         q: t`For which task is a quantum computer expected to give an exponential advantage?`,
-        choices: [t`Sorting a long list of names`, t`Following how a molecule's interacting electrons evolve in time`, t`Finding a word in an unindexed document`, t`Adding up a column of numbers`],
+        choices: [t`Sorting a long list of names`, t`Following a molecule's electrons in time`, t`Finding one word in a long unindexed document`, t`Adding up a column of numbers`],
         answer: 1,
         why: t`The electrons' state needs exponentially many numbers classically, but only about as many qubits as there are orbitals (counting spin). Unstructured search gains a square root at best, and sorting and adding gain nothing significant.`,
       },
@@ -204,7 +204,7 @@ export default {
 
   'error-correction': {
     hook: t`Useful quantum algorithms need billions of steps, and a good two-qubit gate today still fails about once in a thousand tries.`,
-    summary: t`Classical computers protect a bit by copying it. Quantum information cannot be copied, but it can be spread over several entangled qubits so that no single one holds it. Special measurements then reveal which error happened without revealing the stored state. If the physical error rate is below a threshold, making the code bigger suppresses the logical error rate exponentially. The price is large: perhaps hundreds or thousands of physical qubits for each good logical one.`,
+    summary: t`Classical computers protect a bit by copying it; quantum information cannot be copied, but it can be spread over several entangled qubits so that no single one holds it. Special measurements then reveal which error happened without revealing the stored state. If the physical error rate is below a threshold, making the code bigger suppresses the logical error rate exponentially. The price is large: perhaps hundreds or thousands of physical qubits for each good logical one.`,
     concepts: [
       { title: 'Two kinds of flip', body: t`A qubit can suffer a bit flip (X), a phase flip (Z) or both. A code that handles these also handles every small continuous error, because measuring the syndrome forces the error to be one of them or none.` },
       { title: 'Syndromes', body: t`Ask "are qubits 1 and 2 equal?" and not "what is qubit 1?". The answers locate the fault while saying nothing about the logical state, so the superposition survives.` },
@@ -262,7 +262,7 @@ export default {
     quiz: [
       {
         q: t`Superconducting qubits at 5 GHz are kept near 20 mK. Why is liquid helium at 4 K not cold enough, given that some metals already superconduct there?`,
-        choices: [t`At 4 K no metal is superconducting`, t`Microwaves cannot travel at 4 K`, t`At 4 K thermal energy far exceeds the level spacing, so the qubit would be excited at random`, t`At 4 K the gates would run too fast to control`],
+        choices: [t`At 4 K no metal is superconducting`, t`Microwaves cannot travel at 4 K`, t`At 4 K heat would excite the qubit at random`, t`At 4 K the gates would run too fast to control`],
         answer: 2,
         why: t`5 GHz corresponds to 0.24 K. At 20 mK the chance of thermal excitation is about $e^{-12}$ in theory; at 4 K the two levels would be almost equally populated. Niobium superconducts below 9 K, but that is not enough.`,
       },
@@ -274,7 +274,7 @@ export default {
       },
       {
         q: t`Device A has coherence 100 microseconds and gates of 25 ns. Device B has coherence 1 s and gates of 100 microseconds. Judging by these numbers alone, which statement is right?`,
-        choices: [t`A fits more gates into its coherence time, because it is faster`, t`B is better in every respect, because it lasts longer`, t`They are equivalent`, t`B fits more gates into its coherence time, but each one takes 4000 times longer`],
+        choices: [t`A fits more gates into its coherence time, because it is faster`, t`B is better in every respect, because it lasts longer`, t`They are equivalent`, t`B fits more gates into its coherence time, but is slower`],
         answer: 3,
         why: t`A: $100\,\mu\mathrm s/25$ ns = 4000 gates. B: $1\ \mathrm s/100\ \mu\mathrm s$ = 10,000 gates. The numbers resemble superconducting circuits and trapped ions. A long algorithm that runs in an hour on A could take months on B.`,
       },
