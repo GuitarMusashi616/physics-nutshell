@@ -173,7 +173,7 @@ export default {
       { title: 'Energy depends only on n', body: t`States with the same $n$ and different $\ell$ share an energy. This degeneracy is special to a pure $1/r$ potential. Counting spin there are $2n^2$ states per level.` },
       { title: 'Size of the atom', body: t`Shrinking the electron's cloud lowers its potential energy and raises its kinetic energy. The balance sets the Bohr radius, 0.0529 nm, which is the scale of all chemistry.` },
       { title: 'Radial probability', body: t`$|\psi_{1s}|^2$ is largest at the nucleus, but a thin shell there has almost no volume. Multiply by $4\pi r^2$ and the most likely distance is exactly one Bohr radius.` },
-      { title: 'Nodes', body: t`An orbital has $n-1$ nodes in all: $\ell$ angular ones, such as the plane through a p orbital, and $n-\ell-1$ spherical ones. More nodes mean more curvature and more kinetic energy.` },
+      { title: 'Nodes', body: t`An orbital has $n-1$ nodes in all: $\ell$ angular ones, such as the plane through a p orbital, and $n-\ell-1$ spherical ones. More nodes go with higher total energy. The electron also spreads further out, so its average kinetic energy actually falls, as $1/n^2$, while its potential energy rises by twice as much.` },
       { title: 'What is left out', body: t`Spin, relativity and the size of the proton shift the levels slightly, by about one part in $10^4$ or less. Perturbation theory handles those corrections.` },
     ],
     equations: [

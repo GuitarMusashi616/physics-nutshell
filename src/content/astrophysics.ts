@@ -251,7 +251,7 @@ export default {
       { title: 'Our own galaxy', body: t`The Milky Way holds 100 to 400 billion stars in a disc about 30 kiloparsecs across. The Sun is 8.2 kpc from the centre and takes some 220 million years to go round.` },
       { title: 'Spiral arms', body: t`Arms are mostly not fixed groups of stars. In the classic picture they are waves of higher density that stars pass through, as cars pass through a slow patch of traffic. Squeezed gas forms bright, short-lived blue stars there.` },
       { title: 'Colour tells history', body: t`Hot blue stars die within millions of years, so a blue galaxy must be forming stars now. A red one stopped long ago. That is why spirals have blue arms and ellipticals look golden.` },
-      { title: 'Growth by merging', body: t`Large galaxies are built from smaller ones. Andromeda is approaching us at 110 km/s; recent work gives only about even odds that it merges with the Milky Way in the next 10 billion years.` },
+      { title: 'Growth by merging', body: t`Large galaxies are built from smaller ones. Andromeda is approaching us at 110 km/s; whether it will merge with the Milky Way is uncertain. A 2025 study gave about even odds within 10 billion years and a 2026 one about 90%, because the answer hangs on Andromeda's poorly known sideways motion.` },
       { title: 'Weighing with motion', body: t`In a spiral, rotation speed gives the mass inside each radius. In an elliptical there is no orderly rotation to use, so the random spread of stellar speeds does the same job.` },
     ],
     equations: [

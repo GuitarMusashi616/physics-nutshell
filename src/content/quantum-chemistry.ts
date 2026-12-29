@@ -199,7 +199,7 @@ export default {
         why: t`$3^7=2187$ hours, or 91 days. This is why cheap methods such as density functional theory dominate for large systems, and why linear-scaling variants are sought.`,
       },
     ],
-    leadsTo: t`These tools predict catalysts, band structures and spectra. Molecules and solids with strongly correlated electrons, such as the iron-sulfur cluster that fixes nitrogen, still defeat them and are a hoped-for use of quantum computers.`,
+    leadsTo: t`These tools predict catalysts, band structures and spectra. Molecules and solids with strongly correlated electrons remain hard and are a hoped-for use of quantum computers. The line is moving, though: in 2026 the ground-state energy of a standard model of the iron-sulfur cluster that fixes nitrogen, long a showcase for quantum computing, was estimated to chemical accuracy on ordinary computers. How the cluster does its chemistry is still open.`,
   },
 
   'surfaces-catalysis': {
