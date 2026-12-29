@@ -1,5 +1,5 @@
 // Drives the real map with mouse, wheel, touch and keys and checks where each one leads.
-//   node src/scene/check-navigation.mjs
+//   node scripts/check-navigation.mjs
 // Takes a few minutes, because the map is drawn in software.
 import { chromium } from 'playwright'
 import { createServer } from 'vite'

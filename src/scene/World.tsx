@@ -28,17 +28,18 @@ import './world.css'
 export default function World() {
   const quality = useStore((s) => s.quality)
   const paused = useStore((s) => s.openSim !== null)
-  const [struggling, setStruggling] = useState(false)
+  /** Steps taken to keep up on a slow machine: 1 is coarser with rough edges, 2 also gives up the glow */
+  const [relief, setRelief] = useState(0)
   const high = quality === 'high'
   return (
     <div className="world" aria-hidden="true">
-      <Canvas key={quality} dpr={high ? (struggling ? 1 : [1, 1.5]) : [1, 1.25]} frameloop={paused ? 'never' : 'always'}
+      <Canvas key={quality} dpr={high ? (relief ? 1 : [1, 1.5]) : [1, 1.25]} frameloop={paused ? 'never' : 'always'}
         gl={{ antialias: !high, powerPreference: 'high-performance' }} camera={{ fov: FOV, near: 0.05, far: 1200 }}>
         <color attach="background" args={['#03040b']} />
-        {high && !struggling && <PerformanceMonitor onDecline={() => setStruggling(true)} />}
+        {high && relief < 2 && <SpeedWatch onSlow={() => setRelief((r) => r + 1)} />}
         <Scene />
-        {high && (
-          <EffectComposer multisampling={4}>
+        {high && relief < 2 && (
+          <EffectComposer multisampling={relief ? 0 : 4}>
             <Bloom mipmapBlur intensity={0.75} luminanceThreshold={0.62} luminanceSmoothing={0.35} radius={0.68} />
             <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
           </EffectComposer>
@@ -46,6 +47,16 @@ export default function World() {
       </Canvas>
     </div>
   )
+}
+
+/** Loading is slow everywhere, so it does not count. */
+function SpeedWatch({ onSlow }: { onSlow: () => void }) {
+  const [settled, setSettled] = useState(false)
+  useEffect(() => {
+    const timer = setTimeout(() => setSettled(true), 5000)
+    return () => clearTimeout(timer)
+  }, [])
+  return settled && <PerformanceMonitor onDecline={onSlow} />
 }
 
 /** The last place visited: where the ship is, and where a phone starts looking at the map. */

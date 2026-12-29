@@ -3,6 +3,7 @@
 Read `docs/DESIGN.md` first: it has the vision, the file ownership table and the quality bars.
 
 - `npm run check` must pass before every commit. Look at your work with `node scripts/shot.mjs` (see its header).
+- After touching `src/scene`, run `node scripts/check-navigation.mjs`: it clicks, scrolls and flies through the map.
 - `#/dev/art/<kind>`, `#/dev/art/all` and `#/dev/sim/<id>` preview one model or simulation alone.
 - Art, sims and content are found by `import.meta.glob`. Add files; do not create registries.
 - Topic ids in `src/data/curriculum.ts` are permanent. Every prerequisite must come earlier in the file.
