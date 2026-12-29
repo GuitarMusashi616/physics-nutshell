@@ -169,7 +169,7 @@ export default {
       { title: 'Angles are frequencies', body: t`A grating with period $d$ sends light to $\sin\theta=\lambda/d$. So each direction leaving an object stands for one spatial frequency, and any picture is a sum of gratings.` },
       { title: 'Small means spread out', body: t`Halve the width of a slit and its diffraction pattern doubles in width. It is the same mathematics as position and momentum uncertainty: narrow in one space, wide in the other.` },
       { title: 'Near and far field', body: t`The simple transform holds beyond roughly $a^2/\lambda$. For a 1 mm hole in green light that is about 2 m. Closer in, the pattern is the more intricate Fresnel kind.` },
-      { title: 'Editing the transform', body: t`A small stop on the axis in the focal plane of a lens removes the uniform background and leaves the edges bright (dark-field imaging). Phase contrast, which makes living cells visible, won a Nobel Prize for shifting that spot instead.` },
+      { title: 'Editing the transform', body: t`A stop on the axis in the focal plane of a lens removes the smooth parts of an image and leaves edges and fine detail bright (dark-field imaging). Phase contrast, which makes living cells visible, won a Nobel Prize for shifting the phase of the central spot instead.` },
       { title: 'The resolution limit', body: t`A telescope blurs each star into a disc of angular radius $1.22\lambda/D$. A microscope cannot separate lines closer than about $\lambda/2\mathrm{NA}$, roughly 200 nm for visible light, unless it uses special tricks.` },
     ],
     equations: [
@@ -192,10 +192,10 @@ export default {
         why: t`Compare $\lambda/D$: $0.5/2.4=0.21$ against $2/6.5=0.31$. Webb's strength is seeing faint, redshifted and dusty objects, and it matches or beats Hubble only when wavelengths are comparable.`,
       },
       {
-        q: t`In the focal plane of a lens imaging a slide, you block just the small central spot. The slide shows a grey square on a clear background. What does the final image look like?`,
+        q: t`In the focal plane of a lens imaging a slide, you block the centre, so that only high spatial frequencies get past. The slide shows a grey square on a clear background. What does the final image look like?`,
         choices: [t`Unchanged but dimmer`, t`Bright edges on a dark background`, t`A blurred square with soft edges`, t`Completely dark`],
         answer: 1,
-        why: t`The central spot carries the uniform parts, the zero and lowest spatial frequencies. What passes is the high frequencies, which live at sharp edges. Blocking everything except the centre is what would give a blur.`,
+        why: t`The centre of the transform carries the smooth, slowly varying parts of the picture. The high frequencies that pass are concentrated at sharp edges. Blocking everything except the centre is what would give a blur.`,
       },
     ],
     leadsTo: t`X-ray crystallography is this in three dimensions, with the crystal as the aperture. The same transform gives the Born approximation in quantum scattering and the images made by radio telescope arrays.`,
