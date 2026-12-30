@@ -10,6 +10,9 @@ ideas are moons.
 
 ![The whole map: 22 galaxies on one glowing string, with a route to a goal marked in gold](docs/map.png)
 
+On a touchscreen, drag with one finger to pan and pinch with two to zoom. Tap a galaxy or
+planet to visit it, or pinch inward to back out. **Reset view** recenters the current map.
+
 Use it to:
 
 - **See the whole field** and how 198 topics in 22 subjects depend on each other.

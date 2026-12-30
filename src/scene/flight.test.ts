@@ -31,7 +31,7 @@ describe('flightPath', () => {
 })
 
 describe('viewFor', () => {
-  const sizes = [[1440, 900], [1920, 1080], [1024, 768], [761, 700], [390, 844], [844, 390]]
+  const sizes = [[1440, 900], [1920, 1080], [1024, 768], [761, 700], [320, 568], [390, 844], [568, 320], [667, 375], [844, 390]]
   /** Screen position of a point, for a view without yaw */
   function project(p: readonly number[], route: Route, w: number, h: number) {
     const v = viewFor(route, w, h, { galaxy: GALAXIES[0].id, topic: null })

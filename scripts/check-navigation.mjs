@@ -97,6 +97,32 @@ check('drag pans the phone map', String(Math.round(after[1] - before[1])), /^-\d
 [x, y] = await spot(p, 'modern-physics')
 await p.touchscreen.tap(x, y); await settle(p)
 check('tap', await hash(p), '#/g/modern-physics')
+// The same gesture must translate the camera on planets, even in landscape.
+const pose = () => p.evaluate(async () => {
+  const { now } = (await import('/src/scene/rig.ts')).rig
+  return { x: now.target.x, y: now.target.y, distance: now.distance }
+})
+for (const route of ['#/g/mechanics', '#/t/mechanics/momentum']) {
+  await p.evaluate((h) => { location.hash = h }, route)
+  await settle(p)
+  const start = await pose()
+  await touch('touchStart', [[150, 260]])
+  await touch('touchMove', [[190, 290]])
+  await touch('touchEnd', [])
+  await settle(p, 800)
+  const moved = await pose()
+  check(route + ' pans on both axes', Math.abs(start.x - moved.x) > 0.01 && Math.abs(start.y - moved.y) > 0.01, true)
+  await pinch(175, 245, 50, 75)
+  await settle(p, 800)
+  check(route + ' pinch zooms in place', await hash(p), route)
+  check(route + ' gets closer', (await pose()).distance < start.distance * 0.8, true)
+  await p.getByRole('button', { name: 'Reset view' }).tap()
+  await settle(p, 900)
+  const reset = await pose()
+  check(route + ' resets pan and zoom', Math.hypot(reset.x - start.x, reset.y - start.y, reset.distance - start.distance) < 0.01, true)
+  await p.setViewportSize({ width: 667, height: 375 })
+  await settle(p, 1200)
+}
 await b.close()
 await server.close()
 console.log(bad ? `${bad} failed` : 'all passed'); process.exit(bad ? 1 : 0)
