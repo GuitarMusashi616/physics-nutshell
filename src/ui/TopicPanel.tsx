@@ -10,6 +10,7 @@ import { useStore } from '../lib/store'
 import { simsForTopic } from '../sims'
 import { StudyList } from './GalaxyPanel'
 import { Icon } from './Icon'
+import { Videos } from './Videos'
 import { Quiz } from './Quiz'
 import { Glyph, TopicLink } from './Status'
 import { Rich, Tex } from './Tex'
@@ -18,7 +19,7 @@ import { setView, usePlaceHeading, useView } from './view'
 const MARKS: { value: Mark; label: string }[] = [
   { value: 'new', label: 'New' }, { value: 'rusty', label: 'Rusty' }, { value: 'solid', label: 'Solid' },
 ]
-const TABS = [{ id: 'learn', label: 'Learn' }, { id: 'quiz', label: 'Quiz' }, { id: 'links', label: 'Connections' }] as const
+const TABS = [{ id: 'learn', label: 'Learn' }, { id: 'video', label: 'Video' }, { id: 'quiz', label: 'Quiz' }, { id: 'links', label: 'Connections' }] as const
 type Tab = (typeof TABS)[number]['id']
 
 /** `up` is where closing leads. */
@@ -62,6 +63,9 @@ export function TopicPanel({ id, up }: { id: string; up: string }) {
           ))}
         </div>
         <div role="tabpanel" id="pane-learn" aria-labelledby="tab-learn" hidden={tab !== 'learn'}><Learn id={id} content={content} /></div>
+        <div role="tabpanel" id="pane-video" aria-labelledby="tab-video" hidden={tab !== 'video'}>
+          {tab === 'video' && <Videos id={id} />}
+        </div>
         {/* Stays mounted, so looking something up in the notes does not lose your answers */}
         <div role="tabpanel" id="pane-quiz" aria-labelledby="tab-quiz" hidden={tab !== 'quiz'}>
           {content ? <Quiz id={id} questions={content.quiz} onReview={() => show('learn')} /> : <Unwritten content={content} what="quiz" />}

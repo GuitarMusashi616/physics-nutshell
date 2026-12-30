@@ -17,6 +17,8 @@ Use it to:
 - **See what comes next**, or pick a goal and get the shortest route there.
 
 Every topic has a short lesson, a quiz and a 3D model, and there are 25 simulations to play with.
+Open a planet’s **Video** tab for a YouTube lesson or a short list of lessons. Use the speed menu
+below the player for up to 2× playback. Only the Video tab loads YouTube and requires an internet connection.
 Your progress stays in your browser.
 
 | Inside a galaxy | On a planet |

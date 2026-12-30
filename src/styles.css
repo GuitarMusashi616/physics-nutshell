@@ -136,6 +136,15 @@ button { background: none; border: 0; padding: 0; text-align: inherit; }
 .tabs button { min-height: 42px; color: var(--dim); border-bottom: 3px solid transparent; }
 .tabs button:hover { color: var(--text); }
 .tabs button[aria-selected='true'] { color: var(--text); border-color: var(--g1); font-weight: 600; }
+.video-frame { position: relative; scroll-margin: 54px 0 52px; background: #000; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; min-height: 200px; }
+.video-frame span { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); pointer-events: none; }
+.video-frame iframe { display: block; width: 100%; height: 100%; border: none; }
+.video-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 14px; }
+.video-controls select { font: inherit; padding: 6px; background: var(--solid-panel); border: 1px solid var(--line); border-radius: 8px; }
+.video-list button { display: flex; align-items: baseline; width: 100%; gap: 12px; padding: 10px; border-radius: 10px; }
+.video-list button:hover, .video-list [aria-current] { background: var(--raised); }
+.video-list [aria-current] { color: var(--g1); }
+.video-list small { display: block; }
 [role='tabpanel']:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 [role='tabpanel'] section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 [role='tabpanel'] section .topic-link { margin: 0 -8px; }
@@ -331,7 +340,7 @@ legend { padding: 0 0 4px; font-family: var(--display); font-weight: 700; color:
   .topic-head .grow { display: grid; }
   .topic-body { padding: 0 16px 16px; }
   .tabs { margin: 4px -16px 12px; padding: 0 16px; }
-  .tabs { gap: 10px; } .tabs button { min-width: 52px; min-height: 44px; text-align: center; }
+  .tabs { gap: 4px; justify-content: space-between; } .tabs button { min-width: 44px; min-height: 44px; text-align: center; }
   .tick { height: 44px; }
   .outline-galaxy > h3 a { display: inline-flex; align-items: center; min-height: 44px; }
 
