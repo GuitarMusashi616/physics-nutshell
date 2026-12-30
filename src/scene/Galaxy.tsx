@@ -71,7 +71,7 @@ function starGeometry(galaxy: GalaxyData, s: Shape, count: number) {
   return g
 }
 
-function useMaterials(galaxy: GalaxyData, s: Shape) {
+function useMaterials(galaxy: GalaxyData, s: Shape, quality: Quality) {
   const materials = useMemo(() => {
     const [core, arm] = galaxy.colors.map(color)
     /** Shared by the three layers: overall brightness, and how far inside the galaxy we are */
@@ -102,7 +102,7 @@ function useMaterials(galaxy: GalaxyData, s: Shape) {
           }`,
       }),
       gas: glow({
-        octaves: 4,
+        octaves: quality === 'high' ? 4 : 2,
         uniforms: {
           uLight: light, uInside: inside, uCore: { value: core }, uArm: { value: arm },
           uArms: { value: s.arms }, uTwist: { value: s.twist }, uSeed: { value: s.seed },
@@ -139,7 +139,7 @@ function useMaterials(galaxy: GalaxyData, s: Shape) {
           }`,
       }),
     }
-  }, [galaxy, s])
+  }, [galaxy, s, quality])
   useEffect(() => () => {
     materials.stars.dispose()
     materials.gas.dispose()
@@ -159,7 +159,7 @@ export function Galaxy({ galaxy, active, visiting, away, hot, quality }: {
 }) {
   const shape = useMemo(() => shapeOf(galaxy.id), [galaxy])
   const stars = useMemo(() => starGeometry(galaxy, shape, quality === 'high' ? 5200 : 1700), [galaxy, shape, quality])
-  const materials = useMaterials(galaxy, shape)
+  const materials = useMaterials(galaxy, shape, quality)
   const body = useRef<THREE.Group>(null)
   const disc = useRef<THREE.Group>(null)
   const status = useMapStatus().galaxy.get(galaxy.id)!

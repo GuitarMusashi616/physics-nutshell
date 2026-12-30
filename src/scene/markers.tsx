@@ -176,15 +176,22 @@ function cost(m: Marker, dx: number, dy: number, count: number, area: ReturnType
 const range = document.createRange()
 
 /** Wrapped text leaves its box wider than its longest line. Shrink each box to its words. */
-function measure(m: Marker) {
-  const scale = m.el.getBoundingClientRect().width / m.el.offsetWidth || 1
-  for (const line of m.el.querySelectorAll<HTMLElement>('b, small')) {
-    line.style.width = ''
-    range.selectNodeContents(line)
-    line.style.width = `${Math.ceil(range.getBoundingClientRect().width / scale) + 1}px`
+function measure() {
+  // Batch reads and writes so entering a galaxy takes two layouts, regardless of planet count.
+  const pending = markers.filter((m) => !m.width)
+  const widths = new Map<HTMLElement, number>()
+  for (const m of pending) {
+    const scale = m.el.getBoundingClientRect().width / m.el.offsetWidth || 1
+    for (const line of m.el.querySelectorAll<HTMLElement>('b, small')) {
+      range.selectNodeContents(line)
+      widths.set(line, Math.ceil(range.getBoundingClientRect().width / scale) + 1)
+    }
   }
-  m.width = m.el.offsetWidth
-  m.height = m.el.offsetHeight
+  for (const [line, width] of widths) line.style.width = width + 'px'
+  for (const m of pending) {
+    m.width = m.el.offsetWidth
+    m.height = m.el.offsetHeight
+  }
 }
 
 /** Places every label each frame, most important first. A label with no free spot fades out. */
@@ -192,6 +199,12 @@ export function MarkerLayer() {
   const { camera, size } = useThree()
   const route = useRoute()
   const area = useMemo(() => freeArea(route, size.width, size.height), [route, size])
+  useEffect(() => {
+    for (const m of markers) {
+      for (const line of m.el.querySelectorAll<HTMLElement>('b, small')) line.style.width = ''
+      m.width = 0
+    }
+  }, [size.width])
   useFrame((_, dt) => {
     // Nearly sorted already, so this is a pass over the list. The sort must be stable or labels flicker.
     for (let i = 1; i < markers.length; i++) {
@@ -204,8 +217,8 @@ export function MarkerLayer() {
       }
       markers[j + 1] = m
     }
+    if (markers.some((m) => !m.width)) measure()
     for (const m of markers) {
-      if (!m.width) measure(m)
       m.anchor.getWorldPosition(v) // also brings matrixWorld up to date
       const depth = -v.applyMatrix4(camera.matrixWorldInverse).z
       v.applyMatrix4(camera.projectionMatrix)
@@ -240,6 +253,8 @@ export function MarkerLayer() {
             side = s
             dx = sx
             dy = sy
+            // Later choices cost more unless the previous side still has a loyalty bonus.
+            if (best <= (k + 1) * 0.6 - 2 || (s === m.side && best <= (k + 1) * 0.6)) break
           }
         }
         shown = best < (m.props.hot ? Infinity : 9)

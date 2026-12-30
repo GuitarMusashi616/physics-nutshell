@@ -27,19 +27,25 @@ import './world.css'
 /** The whole map is one continuous space. The route only decides where the camera goes and what is detailed. */
 export default function World() {
   const quality = useStore((s) => s.quality)
+  return <MapCanvas key={quality} quality={quality} />
+}
+
+function MapCanvas({ quality }: { quality: Quality }) {
   const paused = useStore((s) => s.openSim !== null)
-  /** Steps taken to keep up on a slow machine: 1 is coarser with rough edges, 2 also gives up the glow */
+  /** Drop smoothing, then glow, then resolution only after sustained slow frames. */
   const [relief, setRelief] = useState(0)
   const high = quality === 'high'
+  const glow = high && relief < 2
+  const coarse = relief >= (high ? 3 : 1)
   return (
     <div className="world" aria-hidden="true">
-      <Canvas key={quality} dpr={high ? (relief ? 1 : [1, 1.5]) : [1, 1.25]} frameloop={paused ? 'never' : 'always'}
-        gl={{ antialias: !high, powerPreference: 'high-performance' }} camera={{ fov: FOV, near: 0.05, far: 1200 }}>
+      <Canvas dpr={coarse ? 0.8 : high && !relief ? [1, 1.5] : 1} frameloop={paused ? 'never' : 'always'}
+        gl={{ antialias: false, powerPreference: 'high-performance' }} camera={{ fov: FOV, near: 0.05, far: 1200 }}>
         <color attach="background" args={['#03040b']} />
-        {high && relief < 2 && <SpeedWatch onSlow={() => setRelief((r) => r + 1)} />}
+        {!coarse && <SpeedWatch onSlow={() => setRelief((r) => r + 1)} />}
         <Scene />
-        {high && relief < 2 && (
-          <EffectComposer multisampling={relief ? 0 : 4}>
+        {glow && (
+          <EffectComposer multisampling={relief ? 0 : 2}>
             <Bloom mipmapBlur intensity={0.75} luminanceThreshold={0.62} luminanceSmoothing={0.35} radius={0.68} />
             <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
           </EffectComposer>
@@ -56,7 +62,7 @@ function SpeedWatch({ onSlow }: { onSlow: () => void }) {
     const timer = setTimeout(() => setSettled(true), 5000)
     return () => clearTimeout(timer)
   }, [])
-  return settled && <PerformanceMonitor onDecline={onSlow} />
+  return settled && <PerformanceMonitor iterations={6} onDecline={onSlow} />
 }
 
 /** The last place visited: where the ship is, and where a phone starts looking at the map. */

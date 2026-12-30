@@ -7,7 +7,7 @@ import { glow, NOISE } from './glsl'
 import { random } from './seeded'
 
 /** The nebula is worked out once into a cube of pictures, because doing it for every pixel of every frame is slow. */
-function paintNebula(gl: THREE.WebGLRenderer) {
+function paintNebula(gl: THREE.WebGLRenderer, size: number) {
   const material = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthTest: false,
     defines: { OCTAVES: 6 },
@@ -28,7 +28,7 @@ function paintNebula(gl: THREE.WebGLRenderer) {
         gl_FragColor = vec4(c, 1.0);
       }`,
   })
-  const target = new THREE.WebGLCubeRenderTarget(512, { type: THREE.HalfFloatType, generateMipmaps: false })
+  const target = new THREE.WebGLCubeRenderTarget(size, { type: THREE.HalfFloatType, generateMipmaps: false })
   const scene = new THREE.Scene()
   const ball = new THREE.Mesh(new THREE.SphereGeometry(5, 32, 16), material)
   scene.add(ball)
@@ -38,10 +38,10 @@ function paintNebula(gl: THREE.WebGLRenderer) {
   return target
 }
 
-function Nebula() {
+function Nebula({ quality }: { quality: Quality }) {
   const gl = useThree((s) => s.gl)
   const mesh = useRef<THREE.Mesh>(null)
-  const target = useMemo(() => paintNebula(gl), [gl])
+  const target = useMemo(() => paintNebula(gl, quality === 'high' ? 512 : 256), [gl, quality])
   useEffect(() => () => target.dispose(), [target])
   useFrame(({ camera }) => mesh.current!.position.copy(camera.position))
   return (
@@ -119,7 +119,7 @@ export function Sky({ quality }: { quality: Quality }) {
   material.uniforms.uDpr.value = dpr
   return (
     <>
-      <Nebula />
+      <Nebula quality={quality} />
       <points geometry={geometry} material={material} frustumCulled={false} renderOrder={-9} />
     </>
   )
