@@ -21,13 +21,14 @@ export function useControls() {
   useEffect(() => {
     const fingers = new Map<number, { x: number; y: number }>()
     let travelled = 0
-    let spread = 0
+    let pinch: ReturnType<typeof middle> | null = null
+    let navigated = false
     let armed = true
     let lastWheel = 0
     let mouse: { x: number; y: number } | null = null
     let over: ReturnType<typeof markerAt> = null
 
-    settle.current = () => { armed = false }
+    settle.current = () => { armed = false; navigated = fingers.size > 0 }
 
     const point = (next: typeof over) => {
       if (next?.props.id === over?.props.id) return
@@ -41,7 +42,7 @@ export function useControls() {
       host.style.cursor = over ? 'pointer' : 'grab'
     }
 
-    function zoom(amount: number, x: number, y: number) {
+    function zoom(amount: number, x: number, y: number, touch = false) {
       const { clientWidth: w, clientHeight: h } = host
       rig.zoom(amount, x - w / 2 - rig.now.shiftX, h / 2 + rig.now.shiftY - y, h)
       const here = current()
@@ -50,6 +51,8 @@ export function useControls() {
         if (up) leave(() => go(up))
         return
       }
+      // Leave room to inspect a planet or galaxy before a deliberate deep pinch enters it.
+      if (touch && (here.level === 'topic' || rig.zoomed > rig.limits.near * 1.03)) return
       // Pointing right at something enters it sooner than zooming in near it
       const m = rig.zoomed < 0.76 ? markerAt(x, y) : null
       const near = here.level !== 'topic' && rig.zoomed < rig.limits.near * 1.03 ? markerNear(x, y, Math.min(w, h) * 0.3) : null
@@ -58,6 +61,7 @@ export function useControls() {
     }
     function leave(navigate: () => void) {
       armed = false
+      navigated = true
       navigate()
     }
 
@@ -78,38 +82,46 @@ export function useControls() {
       return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, spread: Math.hypot(a.x - b.x, a.y - b.y) }
     }
     const onDown = (e: PointerEvent) => {
-      if (e.button) return
+      if (e.button || fingers.size >= 2) return
+      host.setPointerCapture(e.pointerId)
       fingers.set(e.pointerId, { x: e.clientX, y: e.clientY })
-      if (fingers.size === 1) travelled = 0
-      if (fingers.size === 2) {
-        spread = middle().spread
-        armed = true
+      if (fingers.size === 1) {
+        travelled = 0
+        navigated = false
+      } else {
+        pinch = middle()
+        travelled = SLOP
       }
     }
     const onMove = (e: PointerEvent) => {
       mouse = e.pointerType === 'mouse' ? { x: e.clientX, y: e.clientY } : null
       const finger = fingers.get(e.pointerId)
-      if (!finger) return
+      if (!finger || navigated) return
       const dx = e.clientX - finger.x
       const dy = e.clientY - finger.y
       finger.x = e.clientX
       finger.y = e.clientY
       travelled += Math.hypot(dx, dy)
       if (travelled < SLOP) return
-      if (!host.hasPointerCapture(e.pointerId)) host.setPointerCapture(e.pointerId)
       host.style.cursor = 'grabbing'
-      if (fingers.size === 1) rig.drag(dx, dy, host.clientHeight)
-      if (fingers.size === 2) {
+      const height = host.clientHeight
+      if (pinch) {
         const m = middle()
-        if (armed && spread > 0) zoom(-Math.log(m.spread / spread), m.x, m.y)
-        spread = m.spread
+        // Translate the old midpoint to the new one, then scale around it.
+        rig.pan(pinch.x - m.x, m.y - pinch.y, height)
+        const amount = Math.log(Math.max(12, pinch.spread) / Math.max(12, m.spread))
+        if (amount) zoom(amount, m.x, m.y, true)
+        pinch = m
+      } else if (e.pointerType === 'touch') {
+        rig.pan(-dx, dy, height)
+      } else {
+        rig.drag(dx, dy, height)
       }
     }
     const onUp = (e: PointerEvent) => {
-      const clicked = fingers.delete(e.pointerId) && fingers.size === 0 && travelled < SLOP
-      // The finger left after a pinch must not count as a tap
-      if (fingers.size) travelled = SLOP
-      if (clicked && e.type === 'pointerup') markerAt(e.clientX, e.clientY)?.props.onSelect?.()
+      if (!fingers.delete(e.pointerId)) return
+      pinch = null
+      if (!navigated && travelled < SLOP && e.type === 'pointerup') markerAt(e.clientX, e.clientY)?.props.onSelect?.()
     }
     const onLeave = () => { mouse = null }
 
@@ -118,6 +130,7 @@ export function useControls() {
     host.addEventListener('pointermove', onMove)
     host.addEventListener('pointerup', onUp)
     host.addEventListener('pointercancel', onUp)
+    host.addEventListener('lostpointercapture', onUp)
     host.addEventListener('pointerleave', onLeave)
     return () => {
       point(null)
@@ -126,6 +139,7 @@ export function useControls() {
       host.removeEventListener('pointermove', onMove)
       host.removeEventListener('pointerup', onUp)
       host.removeEventListener('pointercancel', onUp)
+      host.removeEventListener('lostpointercapture', onUp)
       host.removeEventListener('pointerleave', onLeave)
     }
   }, [host])

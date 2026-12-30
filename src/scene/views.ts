@@ -61,13 +61,21 @@ const TALL = 0.8
 export function freeArea(route: Route, width: number, height: number) {
   const narrow = width <= NARROW
   const area = { left: 0, top: narrow ? 68 : 72, right: width, bottom: height, /** Top left of a panel in the bottom right corner */ corner: [width, height] }
+  if (narrow && height > 500) area.top = 120
+  if (height <= 500) {
+    area.left = 62
+    if (width >= 560 && width <= 1000) {
+      area.right -= Math.min(360, Math.max(300, width * 0.46)) + 16
+      return area
+    }
+  }
   if (route.level === 'topic') {
     if (narrow) area.bottom = height / 2
     else area.right = width - 436
   } else if (route.level === 'galaxy') {
     area.bottom = narrow ? height * 0.6 - 8 : height - Math.max(170, height * 0.26) - 16
   } else if (narrow) {
-    area.bottom = height - 236
+    area.bottom = height - Math.min(236, height * 0.4 + 8)
   } else {
     area.corner = [width - 324, height - 226]
     if (width / height < TALL) area.bottom = area.corner[1]
@@ -81,7 +89,7 @@ const middle = (lo: number, hi: number) => (lo + hi) / 2
 export function viewFor(route: Route, width: number, height: number, home: Home): View {
   const free = freeArea(route, width, height)
   const w = free.right - free.left
-  const h = free.bottom - free.top
+  const h = Math.max(1, free.bottom - free.top)
   const shift: View['shift'] = [middle(free.left, free.right) - width / 2, middle(free.top, free.bottom) - height / 2]
   /** Camera distance at which a box of this many world units just fits */
   const fit = (boxW: number, boxH: number) => height / (2 * TAN * Math.min(w / boxW, h / boxH))

@@ -38,8 +38,13 @@ function MapCanvas({ quality }: { quality: Quality }) {
   const glow = high && relief < 2
   const coarse = relief >= (high ? 3 : 1)
   return (
-    <div className="world" aria-hidden="true">
-      <Canvas dpr={coarse ? 0.8 : high && !relief ? [1, 1.5] : 1} frameloop={paused ? 'never' : 'always'}
+    <div className="world">
+      <div className="map-controls glass" role="group" aria-label="Map controls">
+        <button aria-label="Zoom in" onClick={() => rig.zoomBy(-0.22)}>+</button>
+        <button aria-label="Zoom out" onClick={() => rig.zoomBy(0.22)}>−</button>
+        <button onClick={() => rig.reset()}>Reset view</button>
+      </div>
+      <Canvas aria-hidden="true" dpr={coarse ? 0.8 : high && !relief ? [1, 1.5] : 1} frameloop={paused ? 'never' : 'always'}
         gl={{ antialias: false, powerPreference: 'high-performance' }} camera={{ fov: FOV, near: 0.05, far: 1200 }}>
         <color attach="background" args={['#03040b']} />
         {!coarse && <SpeedWatch onSlow={() => setRelief((r) => r + 1)} />}

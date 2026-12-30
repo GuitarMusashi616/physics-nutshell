@@ -67,11 +67,15 @@ class Rig {
   get limits() { return LIMITS[this.level] }
   get zoomed() { return Math.exp(this.user.zoom) }
 
+  reset() {
+    Object.assign(this.user, { yaw: 0, pitch: 0, x: 0, y: 0, zoom: 0 })
+  }
+
   /** Start a flight. With `cut`, just be there. */
   fly(view: View, level: Route['level'], cut: boolean) {
     this.level = level === 'galaxy' || level === 'topic' ? level : 'universe'
     this.resize(view)
-    Object.assign(this.user, { yaw: 0, pitch: 0, x: 0, y: 0, zoom: 0 })
+    this.reset()
     if (!this.started) {
       copy(this.now, this.to)
       this.now.distance *= 1.3
@@ -104,17 +108,21 @@ class Rig {
     user.pitch = clamp(user.pitch + dy * 0.004, -limits.pitch, limits.pitch)
   }
 
-  private pan(px: number, py: number, height: number) {
+  pan(px: number, py: number, height: number) {
     const unit = (2 * TAN * this.to.distance * this.zoomed) / height
     this.user.x += px * unit
     this.user.y += py * unit
   }
 
+  zoomBy(amount: number) {
+    const { limits, user } = this
+    user.zoom = clamp(user.zoom + amount, Math.log(limits.near), Math.log(limits.far))
+  }
+
   /** `x` and `y` are the pointer's distance in pixels right of and above the target, which stays under it. */
   zoom(amount: number, x: number, y: number, height: number) {
-    const { limits, user } = this
     this.pan(x, y, height)
-    user.zoom = clamp(user.zoom + amount, Math.log(limits.near), Math.log(limits.far))
+    this.zoomBy(amount)
     this.pan(-x, -y, height)
   }
 
@@ -151,7 +159,6 @@ class Rig {
       want.distance = to.distance
     }
     this.holdPan()
-    this.orient(to)
     want.target.addScaledVector(this.right, user.x).addScaledVector(this.up, user.y)
     want.distance *= Math.exp(user.zoom)
     want.yaw = from.yaw + (to.yaw - from.yaw) * k + user.yaw

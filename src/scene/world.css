@@ -37,3 +37,15 @@
   .marker b, .marker small { max-width: 116px; }
 }
 @media (prefers-reduced-motion: reduce) { .marker { transition: none; } }
+
+.map-controls { display: none; }
+@media (max-width: 760px), (max-height: 500px), (pointer: coarse) {
+  .world .map-controls { display: flex; position: absolute; top: 68px; left: 8px; z-index: 2; border-radius: 14px; touch-action: manipulation; }
+  .map-controls button { min-width: 44px; min-height: 44px; text-align: center; font-size: 22px; border-radius: 13px; }
+  .map-controls button:last-child { font-size: 14px; padding: 0 12px; }
+  .map-controls button:active { background: var(--raised); }
+}
+@media (max-height: 500px) {
+  .world .map-controls { flex-direction: column; width: 46px; }
+  .map-controls button:last-child { padding: 0; font-size: 12px; line-height: 1.15; }
+}
